@@ -1,6 +1,6 @@
 <div align="center">
 
-# Dontaz
+# Зеркало сайта [dontaz.com](https://dontaz.com)
 
 <img src="knowledge_base/logo/cat.avif" alt="cat" width="200" />
 
@@ -12,8 +12,8 @@
 
 # Список
 
-- [**Хаб с ссылками**](https://dontaz.com)
-- [**База знаний**](https://dontaz.github.io/)
-- [**Simple Chart Builder**](https://dontaz.github.io/other/simple-chart-builder/simple-chart-builder)
+- [**Хаб с ссылками**](https://dontaz.github.io)
+- [**База знаний**](https://dontaz.github.io/knowledge-base)
+- [**Simple Chart Builder**](https://dontaz.github.io/simple-chart-builder/)
 - [**Персональная страница**](https://dontaz.github.io/personal-page)
 - [**Генератор кода**](https://dontaz.github.io/other/code-generator-kinopoisk-imdb-rating/generator) для [**скрипта**](https://github.com/Dontaz/dontaz-user_scripts?tab=readme-ov-file#kinopoisk-rating-on-imdb)
