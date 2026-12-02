@@ -1,205 +1,1210 @@
 <!DOCTYPE html>
-<html lang="ru" class="font-[Montserrat]">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>База знаний</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dontaz HUB</title>
+<meta name="description" content="Dontaz HUB with links">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
 
-    <link rel="icon" href="favicon.ico" sizes="32x32">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>
+    try { var t = localStorage.getItem('dontaz-theme'); if (t) document.documentElement.setAttribute('data-theme', t); }
+    catch (e) {}
+</script>
 
-    <script>
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark')
-    } else {
-        document.documentElement.classList.remove('dark')
+<style>
+    @font-face {
+        font-family: 'Montserrat';
+        src: url('/fonts/Montserrat-Variable.woff2') format('woff2');
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
     }
-    </script>
+    @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('/fonts/JetBrainsMono-Variable.woff2') format('woff2');
+        font-weight: 100 800;
+        font-display: swap;
+    }
+    :root {
+        color-scheme: dark;
 
-    <script src="https://cdn.tailwindcss.com"></script>
+        --bg:      #0e0f11;
+        --surface: #15171a;
+        --surface-h:#191c20;
+        --border:  #24272c;
+        --border-h:#3a3f47;
+        --text:    #e7e9ec;
+        --muted:   #8b9096;
+        --faint:   #5f646b;
+        --accent:  #6ea8fe;
+        --shadow:  0 12px 32px rgba(0,0,0,.45);
+        --radius:  10px;
 
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Montserrat', 'sans-serif'],
-                    },
+        --wm-strength: .13;
+
+        --font: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
+                "Helvetica Neue", Arial, sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    html[data-theme="ristretto"] {
+        --bg:      #1F0E04;
+        --surface: #2B1006;
+        --surface-h:#5B1A09;
+        --border:  #431307;
+        --border-h:#932C0D;
+        --text:    #FCE4BE;
+        --muted:   #BB9B7E;
+        --faint:   #8E7961;
+        --accent:  #ED7B35;
+        --shadow:  0 12px 32px rgba(0,0,0,.5);
+        --wm-strength: .14;
+    }
+    
+    html[data-theme="latte"] {
+        color-scheme: light;
+        --bg:      #eff1f5;
+        --surface: #e6e9ef;
+        --surface-h:#ccd0da;
+        --border:  #bcc0cc;
+        --border-h:#acb0be;
+        --text:    #4c4f69;
+        --muted:   #6c6f85;
+        --faint:   #9ca0b0;
+        --accent:  #1e66f5;
+        --shadow:  0 12px 32px rgba(76,79,105,.16);
+        --wm-strength: .17;
+    }
+
+    html[data-theme="frappe"] {
+        --bg:      #303446;
+        --surface: #292c3c;
+        --surface-h:#414559;
+        --border:  #414559;
+        --border-h:#626880;
+        --text:    #c6d0f5;
+        --muted:   #a5adce;
+        --faint:   #737994;
+        --accent:  #8caaee;
+        --shadow:  0 12px 32px rgba(0,0,0,.4);
+    }
+
+    html[data-theme="macchiato"] {
+        --bg:      #24273a;
+        --surface: #1e2030;
+        --surface-h:#363a4f;
+        --border:  #363a4f;
+        --border-h:#5b6078;
+        --text:    #cad3f5;
+        --muted:   #a5adcb;
+        --faint:   #6e738d;
+        --accent:  #8aadf4;
+        --shadow:  0 12px 32px rgba(0,0,0,.42);
+    }
+
+    html[data-theme="mocha"] {
+        --bg:      #1e1e2e;
+        --surface: #181825;
+        --surface-h:#313244;
+        --border:  #313244;
+        --border-h:#585b70;
+        --text:    #cdd6f4;
+        --muted:   #a6adc8;
+        --faint:   #7f849c;
+        --accent:  #89b4fa;
+        --shadow:  0 12px 32px rgba(0,0,0,.42);
+    }
+
+    .burger { display: none; }
+    .nav-panel { display: flex; align-items: baseline; gap: 18px; }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        margin: 0;
+        padding: 56px 24px 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 15px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        transition: background .2s ease, color .2s ease;
+    }
+
+    .wrap {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 880px;
+        margin: 0 auto;
+    }
+
+    header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 8px;
+    }
+
+    h1 {
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+    }
+
+    h1 .dot {
+        color: var(--accent);
+        animation: blink 1.4s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+        0%, 45%, 100% { opacity: 1; }
+        50%, 95% { opacity: .25; }
+    }
+
+    .head-right {
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+    }
+
+    .theme { position: relative; }
+
+    .theme-trigger {
+        padding: 0;
+        background: none;
+        border: 0;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+        cursor: pointer;
+        transition: color .15s ease;
+    }
+
+    .theme-trigger:hover,
+    .theme-trigger:focus-visible {
+        color: var(--text);
+        outline: none;
+    }
+
+    .theme-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        z-index: 20;
+        min-width: 176px;
+        padding: 6px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-4px);
+        transition: opacity .15s ease, transform .15s ease, visibility .15s;
+    }
+
+    .theme-menu.on {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .theme-group {
+        display: block;
+        padding: 8px 9px 4px;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--faint);
+    }
+
+    .theme-group:first-child { padding-top: 4px; }
+
+    .theme-opt {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 7px 9px;
+        background: none;
+        border: 0;
+        border-radius: 7px;
+        font-family: var(--font);
+        font-size: 13.5px;
+        text-align: left;
+        color: var(--muted);
+        cursor: pointer;
+        transition: background .12s ease, color .12s ease;
+    }
+
+    .theme-opt:hover,
+    .theme-opt:focus-visible {
+        background: var(--surface-h);
+        color: var(--text);
+        outline: none;
+    }
+
+    .theme-opt[aria-checked="true"] { color: var(--text); }
+
+    .theme-opt::after {
+        content: "\2713";
+        margin-left: auto;
+        font-size: 12px;
+        color: var(--accent);
+        opacity: 0;
+    }
+
+    .theme-opt[aria-checked="true"]::after { opacity: 1; }
+
+    .counter {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+    }
+
+    .head-link {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color .15s ease;
+    }
+    .head-link:hover,
+    .head-link:focus-visible { color: var(--text); outline: none; }
+
+    .tagline {
+        margin: 0 0 32px;
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .search {
+        position: relative;
+        margin-bottom: 28px;
+    }
+
+    .search input {
+        width: 100%;
+        padding: 11px 40px 11px 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        outline: none;
+        transition: border-color .15s ease, background .15s ease;
+    }
+
+    .search input::placeholder { color: var(--faint); }
+
+    .search input:focus {
+        border-color: var(--border-h);
+        background: var(--surface-h);
+    }
+
+    .search kbd {
+        position: absolute;
+        top: 50%;
+        right: 11px;
+        transform: translateY(-50%);
+        padding: 2px 6px;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        pointer-events: none;
+    }
+
+    h2 {
+        margin: 36px 0 14px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    h2:first-of-type { margin-top: 0; }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 10px;
+    }
+
+    .card {
+        display: block;
+        padding: 15px 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        text-decoration: none;
+        color: inherit;
+        transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+        background: var(--surface-h);
+        border-color: var(--border-h);
+        transform: translateY(-1px);
+        outline: none;
+    }
+
+    .card .name {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    .card .name .arrow {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 13px;
+        opacity: 0;
+        transform: translateX(-3px);
+        transition: opacity .15s ease, transform .15s ease;
+    }
+
+    .card:hover .arrow,
+    .card:focus-visible .arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .card .desc {
+        margin-top: 3px;
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .card .host {
+        display: block;
+        margin-top: 9px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--faint);
+    }
+
+    footer {
+        margin-top: 44px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--faint);
+    }
+
+    .wordmark-box {
+        margin-top: auto;
+        padding-top: 28px;
+    }
+
+    .wordmark {
+        display: block;
+        font-family: var(--font);
+        font-weight: 900;
+        font-size: min(calc(21.679vw - 10.406px), 190.775px);
+        line-height: .72;
+        height: .48em;
+        overflow: hidden;
+        white-space: nowrap;
+        letter-spacing: 0;
+        font-kerning: normal;
+        text-transform: uppercase;
+        text-indent: calc(min(1vw - 0.48px, 8.8px) - 0.057em);
+        color: var(--text);
+        opacity: var(--wm-strength, .13);
+        transition: color .2s ease, opacity .2s ease;
+        user-select: none;
+        -webkit-user-select: none;
+        pointer-events: none;
+        -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
+                mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
+    }
+
+    .empty {
+        display: none;
+        padding: 28px 0;
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .empty.on { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+        h1 .dot { animation: none !important; }
+    }
+
+    @media (max-width: 520px) {
+        body { padding: 36px 16px 0; }
+        .grid { grid-template-columns: 1fr; }
+        .head-right { gap: 12px; }
+        .head-right { position: relative; align-items: center; }
+
+        .wordmark {
+            font-size: min(calc(21.679vw - 6.937px), 190.775px);
+            text-indent: calc(min(1vw - 0.32px, 8.8px) - 0.057em);
+        }
+        .wordmark-box { padding-top: 20px; }
+
+        .burger {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            width: 38px;
+            height: 36px;
+            padding: 0 10px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color .15s ease;
+        }
+        .burger:hover, .burger:focus-visible { border-color: var(--border-h); outline: none; }
+        .burger span {
+            display: block;
+            height: 2px;
+            background: var(--muted);
+            border-radius: 2px;
+            transition: transform .2s ease, opacity .2s ease;
+        }
+        .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+        .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+        .nav-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            z-index: 30;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+            min-width: 200px;
+            padding: 14px 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .nav-panel.open { display: flex; }
+        .nav-panel .head-link,
+        .nav-panel .theme-trigger {
+            display: block;
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 7px;
+            text-align: left;
+            font-size: 14px;
+            color: var(--muted);
+            transition: background .12s ease, color .12s ease;
+        }
+        .nav-panel .head-link:hover,
+        .nav-panel .head-link:focus-visible,
+        .nav-panel .theme-trigger:hover,
+        .nav-panel .theme-trigger:focus-visible {
+            background: var(--surface-h);
+            color: var(--text);
+            outline: none;
+        }
+
+        .nav-panel .theme { width: 100%; }
+        .nav-panel .theme-menu {
+            position: static;
+            margin-top: 6px;
+            box-shadow: none;
+            min-width: 0;
+            width: 100%;
+            transform: none;
+        }
+        .nav-panel .theme-menu:not(.on) { display: none; }
+        .nav-panel .theme-menu.on { display: block; }
+
+        .nav-panel .counter { padding: 8px 10px 0; }
+    }
+
+    @media print {
+        .wordmark-box { display: none; }
+    }
+    .notice {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 100;
+        width: min(420px, calc(100vw - 32px));
+        padding: 22px 22px 18px;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border-h);
+        border-left: 4px solid var(--accent);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        font-family: var(--font);
+        animation: notice-in .35s ease both;
+    }
+    .notice[hidden] { display: none; }
+    @keyframes notice-in {
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: none; }
+    }
+    .notice-close {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid transparent;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: color .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .notice-close svg {
+        display: block;
+        width: 16px;
+        height: 16px;
+        pointer-events: none;
+    }
+    .notice-close:hover,
+    .notice-close:focus-visible {
+        color: var(--text);
+        border-color: var(--border-h);
+        background: var(--surface-h);
+        outline: none;
+    }
+    .notice-title {
+        margin: 0 32px 8px 0;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--accent);
+    }
+    .notice-text {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+    .notice-text a {
+        color: var(--accent);
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        word-break: break-word;
+    }
+    .notice-text a:hover,
+    .notice-text a:focus-visible { text-decoration-thickness: 2px; outline: none; }
+    .notice-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+    }
+    .notice-btn {
+        padding: 8px 14px;
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--border-h);
+        border-radius: 8px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: color .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .notice-btn:hover,
+    .notice-btn:focus-visible {
+        color: var(--text);
+        background: var(--surface-h);
+        outline: none;
+    }
+    .notice-btn:focus-visible { border-color: var(--accent); }
+    .notice-btn.primary {
+        color: var(--bg);
+        background: var(--accent);
+        border-color: var(--accent);
+        font-weight: 600;
+    }
+    .notice-btn.primary:hover,
+    .notice-btn.primary:focus-visible {
+        color: var(--bg);
+        background: var(--accent);
+        filter: brightness(1.1);
+    }
+    .notice-confirm[hidden],
+    .notice-main[hidden] { display: none; }
+    @media (max-width: 520px) {
+        .notice { right: 16px; bottom: 16px; padding: 20px 18px 16px; }
+        .notice-text { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .notice { animation: none; }
+    }
+    @media print {
+        .notice { display: none !important; }
+    }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+    <header>
+        <h1>DONTAZ/HUB<span class="dot">.</span></h1>
+        <div class="head-right">
+            <button class="burger" id="burger" type="button" aria-label="Меню"
+                aria-expanded="false" aria-controls="navPanel">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-panel" id="navPanel">
+                <a class="head-link" href="/news" aria-label="News / Новости">news ⬗</a>
+                <div class="theme" id="theme">
+                    <button class="theme-trigger" id="themeTrigger" type="button"
+                        aria-haspopup="true" aria-expanded="false">change theme ▼
+                    </button>
+                    <div class="theme-menu" id="themeMenu" role="menu" aria-labelledby="themeTrigger">
+                        <span class="theme-group">Site</span>
+                        <button class="theme-opt" type="button" role="menuitemradio"
+                            aria-checked="true" data-theme="">Default
+                        </button>
+                        <button class="theme-opt" type="button" role="menuitemradio"
+                            aria-checked="false" data-theme="ristretto">Ristretto
+                        </button>
+                        <span class="theme-group">Catppuccin</span>
+                        <button class="theme-opt" type="button" role="menuitemradio"
+                            aria-checked="false" data-theme="latte">Latte
+                        </button>
+                        <button class="theme-opt" type="button" role="menuitemradio"
+                            aria-checked="false" data-theme="frappe">Frappé
+                        </button>
+                        <button class="theme-opt" type="button" role="menuitemradio"
+                            aria-checked="false" data-theme="macchiato">Macchiato
+                        </button>
+                        <button class="theme-opt" type="button" role="menuitemradio"
+                            aria-checked="false" data-theme="mocha">Mocha
+                        </button>
+                    </div>
+                </div>
+                <span class="counter" id="counter"></span>
+            </div>
+        </div>
+    </header>
+
+    <p class="tagline">Start typing to filter</p>
+
+    <div class="search">
+        <input id="filter" type="search" placeholder="Search by name, description, domain…"
+            autocomplete="off" spellcheck="false" aria-label="Filter links">
+        <kbd>/</kbd>
+    </div>
+
+    <div class="empty" id="empty">No results found.</div>
+
+    <h2>Support me / Поддержать меня</h2>
+        <div class="grid">
+
+            <a class="card" href="https://boosty.to/dontaz" target="_blank" rel="noopener">
+                <span class="name">💲 Boosty</span>
+                <span class="desc"></span>
+                <span class="host">boosty.to/dontaz</span>
+            </a>
+
+            <a class="card" href="https://www.donationalerts.com/r/dontaz" target="_blank" rel="noopener">
+                <span class="name">💲 DonationAlerts</span>
+                <span class="desc"></span>
+                <span class="host">donationalerts.com/r/dontaz</span>
+            </a>
+
+        </div>
+
+
+    <h2>Tools / Инструменты</h2>
+        <div class="grid">
+
+            <a class="card" href="https://dontaz.com/knowledge-base" target="_blank" rel="noopener">
+                <span class="name">📚 Knowledge base / База знаний</span>
+                <span class="desc">A knowledge base with recommended reading and information sources on various topics / База знаний с рекомендуемой литературой и источниками информации по различным темам</span>
+                <span class="host">dontaz.com/knowledge-base</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/image-support" target="_blank" rel="noopener">
+                <span class="name">🖼️ Image Support Test / Тест декодера изображений</span>
+                <span class="desc">Check which image formats your browser can decode / Проверьте, какие форматы изображений декодирует ваш браузер</span>
+                <span class="host">dontaz.com/image-support</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/video-support" target="_blank" rel="noopener">
+                <span class="name">🎦 Video Support Test / Тест декодера видео</span>
+                <span class="desc">Check which video formats your browser can decode / Проверьте, какие форматы видео декодирует ваш браузер</span>
+                <span class="host">dontaz.com/video-support</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/dice" target="_blank" rel="noopener">
+                <span class="name">🎲 Dice Roller / Дайс-роллер</span>
+                <span class="desc">Dice roller for D&amp;D and board games: d4, d6, d8, d10, d12, d20, d100 and custom dice / Бросок кубиков для D&amp;D и настольных игр: d4, d6, d8, d10, d12, d20, d100 и кастомные дайсы</span>
+                <span class="host">dontaz.com/dice</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/simple-chart-builder" target="_blank" rel="noopener">
+                <span class="name">📊 Simple Chart Builder / Конструктор графиков</span>
+                <span class="desc">A simple chart builder / Простой конструктор графиков</span>
+                <span class="host">dontaz.com/simple-chart-builder</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/randomizer" target="_blank" rel="noopener">
+                <span class="name">🎲 Randomizer / Генератор случайных чисел и строк</span>
+                <span class="desc">The system supports generating numbers and lines from files in the following formats: «.tsv, .tab, .csv, .txt.» / Поддерживается генерация чисел и строчек из файлов в форматах «.tsv, .tab, .csv, .txt».</span>
+                <span class="host">dontaz.com/randomizer</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/qr-generator" target="_blank" rel="noopener">
+                <span class="name">🔳 QR Code Generator  / Генератор QR кодов</span>
+                <span class="desc"></span>
+                <span class="host">dontaz.com/qr-generator</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/reader" target="_blank" rel="noopener">
+                <span class="name">📖 Book Reader  / Читалка книг</span>
+                <span class="desc"></span>
+                <span class="host">dontaz.com/reader</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/alt-codes" target="_blank" rel="noopener">
+                <span class="name">♥︎ Alt Codes  / Alt коды</span>
+                <span class="desc">Alt Codes Cheat Sheet / Шпаргалка с Alt кодами</span>
+                <span class="host">dontaz.com/alt-codes</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/timer" target="_blank" rel="noopener">
+                <span class="name">⏰ Timer &amp; Stopwatch / Таймер &amp; Секундомер</span>
+                <span class="host">dontaz.com/timer</span>
+            </a>
+
+        </div>
+
+
+    <h2>About me / Обо мне</h2>
+        <div class="grid">
+
+            <a class="card" href="https://dontaz.com/personal-page" target="_blank" rel="noopener">
+                <span class="name">ℹ️ My Personal Page / Моя личная страница</span>
+                <span class="desc"></span>
+                <span class="host">dontaz.com/personal-page</span>
+            </a>
+
+            <a class="card" href="https://github.com/Dontaz" target="_blank" rel="noopener">
+                <span class="name">🐈‍⬛ My GitHub Profile / Мой GitHub профиль</span>
+                <span class="desc"></span>
+                <span class="host">github.com/Dontaz</span>
+            </a>
+
+            <a class="card" href="https://www.youtube.com/@Dontaz" target="_blank" rel="noopener">
+                <span class="name">▶️ My YouTube Profile / Мой YouTube профиль</span>
+                <span class="desc"></span>
+                <span class="host">youtube.com/@Dontaz</span>
+            </a>
+
+            <a class="card" href="https://steamcommunity.com/id/dontaz/" target="_blank" rel="noopener">
+                <span class="name">🎮 My Steam Profile / Мой Steam профиль</span>
+                <span class="desc"></span>
+                <span class="host">steamcommunity.com/id/dontaz</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/top" target="_blank" rel="noopener">
+                <span class="name">🥇 My Tier Lists / Мои оценки (игры и фильмы)</span>
+                <span class="desc"></span>
+                <span class="host">dontaz.com/top</span>
+            </a>
+
+        </div>
+
+
+    <h2>Mods / Моды</h2>
+        <div class="grid">
+
+            <a class="card" href="https://dontaz.com/mods/the-midnight-walk" target="_blank" rel="noopener">
+                <span class="name">📥 «The Midnight Walk» RU mod / Русификатор для «The Midnight Walk»</span>
+                <span class="desc"></span>
+                <span class="host">dontaz.com/mods/the-midnight-walk</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/mods/gloomy-eyes" target="_blank" rel="noopener">
+                <span class="name">📥 «Gloomy Eyes» RU mod / Русификатор для «Gloomy Eyes»</span>
+                <span class="desc"></span>
+                <span class="host">dontaz.com/mods/gloomy-eyes</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/mods/wanderstop" target="_blank" rel="noopener">
+                <span class="name">📥 «Wanderstop» RU mod / Русификатор для «Wanderstop»</span>
+                <span class="desc"></span>
+                <span class="host">dontaz.com/mods/wanderstop</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/mods/tukoni-fk" target="_blank" rel="noopener">
+                <span class="name">📥 «Tukoni: Forest Keepers» RU mod / Русификатор для «Tukoni: Forest Keepers»</span>
+                <span class="desc"></span>
+                <span class="host">dontaz.com/mods/tukoni-fk</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/mods/catfall-demo" target="_blank" rel="noopener">
+                <span class="name">📥 «Catfall Demo» RU mod / Русификатор для «Catfall Demo»</span>
+                <span class="desc"></span>
+                <span class="host">dontaz.com/mods/catfall-demo</span>
+            </a>
+
+        </div>
+
+    <h2>Games / Игры</h2>
+        <div class="grid">
+
+            <a class="card" href="https://dontaz.com/games/chess" target="_blank" rel="noopener">
+                <span class="name">♞ Chess / Шахматы</span>
+                <span class="desc"></span>
+                <span class="host">dontaz.com/games/chess</span>
+            </a>
+
+            <a class="card" href="https://dontaz.com/games/2048" target="_blank" rel="noopener">
+                <span class="name">🎮 2048</span>
+                <span class="desc"></span>
+                <span class="host">dontaz.com/games/2048</span>
+            </a>
+
+        </div>
+
+
+    <footer>
+        <span>Dontaz/HUB · ≽^•⩊•^≼</span>
+        <span id="stamp"></span>
+    </footer>
+
+    <div class="wordmark-box" aria-hidden="true">
+        <div class="wordmark">DONTAZ</div>
+    </div>
+
+</div>
+
+<script>
+    const input   = document.getElementById('filter');
+    const cards   = Array.from(document.querySelectorAll('.card'));
+    const sections= Array.from(document.querySelectorAll('h2'));
+    const grids   = Array.from(document.querySelectorAll('.grid'));
+    const empty   = document.getElementById('empty');
+    const counter = document.getElementById('counter');
+
+    counter.textContent = cards.length + ' links';
+    document.getElementById('stamp').textContent =
+        new Date().toLocaleDateString('en-CA');
+
+    function applyFilter() {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+
+    cards.forEach(card => {
+        const hit = !q || card.textContent.toLowerCase().includes(q);
+        card.style.display = hit ? '' : 'none';
+        if (hit) shown++;
+    });
+
+    grids.forEach((grid, i) => {
+        const any = Array.from(grid.querySelectorAll('.card'))
+                        .some(c => c.style.display !== 'none');
+        const head = grid.previousElementSibling;
+        grid.style.display = any ? '' : 'none';
+        if (head && head.tagName === 'H2') head.style.display = any ? '' : 'none';
+    });
+
+    empty.classList.toggle('on', shown === 0);
+    counter.textContent = (q ? shown + ' of ' : '') + cards.length + ' links';
+  }
+
+    input.addEventListener('input', applyFilter);
+
+    document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== input) {
+            e.preventDefault();
+            input.focus();
+        }
+        if (e.key === 'Escape' && document.activeElement === input) {
+            input.value = '';
+            applyFilter();
+            input.blur();
+        }
+        });
+
+    const root       = document.documentElement;
+    const themeBox   = document.getElementById('theme');
+    const trigger    = document.getElementById('themeTrigger');
+    const menu       = document.getElementById('themeMenu');
+    const options    = Array.from(menu.querySelectorAll('.theme-opt'));
+    const STORE_KEY  = 'dontaz-theme';
+
+    function markActive(name) {
+        options.forEach(opt => {
+            opt.setAttribute('aria-checked',
+                opt.dataset.theme === name ? 'true' : 'false');
+        });
+    }
+
+    function setTheme(name) {
+        if (name) root.setAttribute('data-theme', name);
+        else root.removeAttribute('data-theme');
+        markActive(name);
+        try { localStorage.setItem(STORE_KEY, name); } catch (e) {}
+    }
+
+    function openMenu() {
+        menu.classList.add('on');
+        trigger.setAttribute('aria-expanded', 'true');
+        const active = options.find(o => o.getAttribute('aria-checked') === 'true') || options[0];
+        active.focus();
+    }
+
+    function closeMenu(refocus) {
+        menu.classList.remove('on');
+        trigger.setAttribute('aria-expanded', 'false');
+        if (refocus) trigger.focus();
+    }
+
+    markActive(root.getAttribute('data-theme') || '');
+
+    trigger.addEventListener('click', e => {
+        e.stopPropagation();
+        if (menu.classList.contains('on')) closeMenu(false);
+        else openMenu();
+    });
+
+    options.forEach(opt => {
+        opt.addEventListener('click', () => {
+            setTheme(opt.dataset.theme);
+            closeMenu(true);
+        });
+    });
+
+    menu.addEventListener('keydown', e => {
+        const i = options.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const next = e.key === 'ArrowDown'
+                ? (i + 1) % options.length
+                : (i - 1 + options.length) % options.length;
+            options[next].focus();
+        }
+    });
+
+    document.addEventListener('click', e => {
+        if (!themeBox.contains(e.target)) closeMenu(false);
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && menu.classList.contains('on')) closeMenu(true);
+    });
+
+    const burger   = document.getElementById('burger');
+    const navPanel = document.getElementById('navPanel');
+
+    function setNav(open) {
+        navPanel.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    burger.addEventListener('click', e => {
+        e.stopPropagation();
+        setNav(!navPanel.classList.contains('open'));
+    });
+
+    document.addEventListener('click', e => {
+        if (!navPanel.contains(e.target) && e.target !== burger) setNav(false);
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && navPanel.classList.contains('open')) {
+            setNav(false);
+            burger.focus();
+        }
+    });
+</script>
+<script>
+    (function () {
+        var mark = document.querySelector('.wordmark');
+        if (!mark) return;
+        var box = mark.parentElement;
+        var text = mark.textContent.trim();
+        var ink = null;
+
+        function readInk() {
+            var cs = getComputedStyle(mark);
+            var ref = 600;
+            var pad = Math.ceil(ref * 0.25);
+            var font = cs.fontWeight + ' ' + ref + 'px ' + cs.fontFamily;
+            var cv = document.createElement('canvas');
+            var cx = cv.getContext('2d', { willReadFrequently: true });
+            if (!cx) return null;
+            cx.font = font;
+            cv.width = Math.ceil(pad * 2 + cx.measureText(text).width + ref * 0.2);
+            cv.height = Math.ceil(ref * 1.6);
+            cx.font = font;
+            cx.fillStyle = '#000';
+            cx.textBaseline = 'alphabetic';
+            cx.fillText(text, pad, ref * 1.15);
+            var w = cv.width, h = cv.height, d;
+            try { d = cx.getImageData(0, 0, w, h).data; } catch (e) { return null; }
+            var first = w, last = -1, x, y, a;
+            for (y = 0; y < h; y++) {
+                var off = y * w * 4;
+                for (x = 0; x < w; x++) {
+                    a = d[off + x * 4 + 3];
+                    if (a > 2) {
+                        if (x < first) first = x;
+                        if (x > last) last = x;
+                    }
                 }
             }
+            if (last < 0) return null;
+            return { left: (first - pad) / ref, right: (last + 1 - pad) / ref };
         }
-    </script>
 
-    <link rel="stylesheet" href="knowledge_base/css/styles.css">
-</head>
-<body class="font-sans">
-    <div id="headerButtons" class="header-buttons fixed top-4 right-4 flex flex-row-reverse items-center gap-2 transition-transform duration-300">
-        <button id="burgerMenu" class="burger-menu p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-200">
-            <svg class="w-6 h-6 text-gray-700 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-        </button>
-    </div>
+        function fit() {
+            if (!ink) ink = readInk();
+            if (!ink) return;
+            var span = ink.right - ink.left;
+            if (!(span > 0)) return;
+            var w = box.clientWidth;
+            if (!w) return;
+            var inset = w * 0.01;
+            var size = (w - inset * 2) / span;
+            mark.style.fontSize = size.toFixed(2) + 'px';
+            mark.style.textIndent = (inset - ink.left * size).toFixed(2) + 'px';
+        }
 
-    <div class="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-200">
-        <div class="container mx-auto px-4 py-8">
-            <div class="section hero mb-8">
-                <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4 flex items-center justify-center gap-3">
-                    <img src="knowledge_base/logo/cat.avif" alt="≽^•⩊•^≼" class="h-12 w-12 rounded-lg shadow-md">
-                    <span>База знаний <span style="color:#93c5fd;">{создатель: <a href="https://dontaz.com/" style="color:#93c5fd;">Dontaz</a>}</span></span>
-                </h1>
-                <p class="text-gray-600 dark:text-gray-300">
-                    Здесь вы найдёте подборку полезных материалов по различным темам и направлениям. Поддерживается поиск по названию, описанию и авторам. Приятного пользования!
-                </p>
-            </div>
-
-            <div class="search-panel mb-8">
-                <input type="text"
-                       id="searchInput"
-                       placeholder="Поиск по материалам..."
-                       class="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 outline-none transition-all duration-200" />
-
-                <div id="filters" class="filters mt-4 flex flex-wrap gap-2">
-                </div>
-            </div>
-
-            <div id="resourcesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            </div>
-			<div id="pagination" class="pagination-container"></div>
-        </div>
-    </div>
-
-    <div id="resourceModal" class="modal hidden fixed inset-0 bg-black bg-opacity-50 dark:bg-opacity-70 flex items-center justify-center overflow-y-auto">
-        <div class="modal-content bg-white dark:bg-gray-800 max-w-2xl mx-4 my-8 rounded-lg shadow-xl relative">
-            <button id="closeModal" class="absolute right-4 top-4 p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600 hover:text-gray-800 dark:hover:text-gray-100 transition-all duration-200 z-10">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-            </button>
-
-            <div class="modal-header p-6 border-b border-gray-200 dark:border-gray-700">
-                <h2 id="modalTitle" class="text-2xl font-bold text-gray-900 dark:text-white pr-8"></h2>
-                <p id="modalType" class="text-sm text-gray-600 dark:text-gray-400 mt-1"></p>
-            </div>
-
-            <div class="modal-body p-6 max-h-[60vh] overflow-y-auto">
-                <div class="resource-details space-y-4">
-                    <div class="detail-item">
-                        <div class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Автор(-ы)</div>
-                        <div id="modalAuthor" class="text-gray-900 dark:text-white"></div>
-                    </div>
-
-                    <div class="detail-item">
-                        <div class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Описание</div>
-                        <div id="modalDescription" class="text-gray-700 dark:text-gray-300"></div>
-                    </div>
-
-                    <div class="detail-item categories">
-                        <div class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Категории</div>
-                        <div id="modalCategories" class="flex flex-wrap gap-2"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <button id="scrollToTop"
-            class="scroll-to-top fixed bottom-6 right-6 p-3 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-800 dark:bg-blue-900 dark:hover:bg-blue-800 dark:text-blue-200 shadow-lg"
-            style="opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease;"
-            aria-label="Прокрутить наверх">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
-        </svg>
+        fit();
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () { ink = null; fit(); });
+        }
+        if (window.ResizeObserver) {
+            new ResizeObserver(fit).observe(box);
+        } else {
+            window.addEventListener('resize', fit);
+            window.addEventListener('orientationchange', fit);
+        }
+    })();
+</script>
+<aside class="notice" id="moveNotice" role="region" aria-label="Уведомление" hidden>
+    <button class="notice-close" id="noticeClose" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.25 4.25 11.75 11.75M11.75 4.25 4.25 11.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
 
-    <div id="menuOverlay" class="fixed inset-0 bg-black bg-opacity-50 dark:bg-opacity-70 z-40 hidden">
-        <div id="menuContainer" class="menu-container fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div class="menu-content bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-4 transform transition-transform duration-300 scale-95 opacity-0 relative">
-                <button id="closeMenu" class="absolute right-0 top-0 transform translate-x-1/2 -translate-y-1/2 p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600 shadow-md">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdtW9ZKaYc0mFR3EqYuiA_0y5C9MJAgC_CCui3z6rbr4QNLfw/viewform?usp=dialog"
-                       target="_blank"
-                       class="menu-btn flex flex-col items-center justify-center p-4 rounded-lg bg-blue-100 hover:bg-blue-200 dark:bg-blue-900 dark:hover:bg-blue-800 text-blue-800 dark:text-blue-200 transition-colors duration-200">
-                        <i class="fas fa-file-circle-plus text-2xl mb-2"></i>
-                        <span class="text-sm font-medium text-center">Предложить материал</span>
-                    </a>
-
-                    <button id="themeToggleMenu" class="menu-btn flex flex-col items-center justify-center p-4 rounded-lg bg-purple-100 hover:bg-purple-200 dark:bg-purple-900 dark:hover:bg-purple-800 text-purple-800 dark:text-purple-200 transition-colors duration-200">
-                        <i class="fas fa-moon text-2xl mb-2 dark:hidden"></i>
-                        <i class="fas fa-sun text-2xl mb-2 hidden dark:block"></i>
-                        <span class="text-sm font-medium text-center">Сменить тему</span>
-                    </button>
-
-                    <button id="favoritesBtn" class="menu-btn flex flex-col items-center justify-center p-4 rounded-lg bg-yellow-100 hover:bg-yellow-200 dark:bg-yellow-900 dark:hover:bg-yellow-800 text-yellow-800 dark:text-yellow-200 transition-colors duration-200">
-                        <i class="fas fa-star text-2xl mb-2"></i>
-                        <span class="text-sm font-medium text-center">Избранное</span>
-                    </button>
-
-                    <button id="randomMaterialBtn" class="menu-btn flex flex-col items-center justify-center p-4 rounded-lg bg-green-100 hover:bg-green-200 dark:bg-green-900 dark:hover:bg-green-800 text-green-800 dark:text-green-200 transition-colors duration-200">
-                        <i class="fas fa-random text-2xl mb-2"></i>
-                        <span class="text-sm font-medium text-center">Случайный материал</span>
-                    </button>
-                </div>
-            </div>
+    <div class="notice-main" id="noticeMain">
+        <p class="notice-title">Важно</p>
+        <p class="notice-text">
+            Если вы ищите базу знаний, то она переехала сюда:
+            <a href="https://dontaz.github.io/knowledge-base" target="_blank" rel="noopener">dontaz.github.io/knowledge-base</a>
+        </p>
+        <div class="notice-actions">
+            <button class="notice-btn" id="noticeNever" type="button">Больше не показывать</button>
         </div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const headerButtons = document.getElementById('headerButtons');
-            const scrollToTopButton = document.getElementById('scrollToTop');
+    <div class="notice-confirm" id="noticeConfirm" role="alert" hidden>
+        <p class="notice-title">Подтверждение</p>
+        <p class="notice-text">Вы точно больше не хотите видеть это уведомление?</p>
+        <div class="notice-actions">
+            <button class="notice-btn primary" id="noticeConfirmYes" type="button">Да, больше не показывать</button>
+            <button class="notice-btn" id="noticeConfirmNo" type="button">Отмена</button>
+        </div>
+    </div>
+</aside>
+<script>
+    (function () {
+        var KEY = 'dontaz-kb-move-notice-hidden';
+        var box = document.getElementById('moveNotice');
+        if (!box) return;
 
-            if (headerButtons && scrollToTopButton) {
-                scrollToTopButton.style.opacity = '0';
-                scrollToTopButton.style.pointerEvents = 'none';
+        var main = document.getElementById('noticeMain');
+        var confirmBox = document.getElementById('noticeConfirm');
+        var closeBtn = document.getElementById('noticeClose');
+        var neverBtn = document.getElementById('noticeNever');
+        var yesBtn = document.getElementById('noticeConfirmYes');
+        var noBtn = document.getElementById('noticeConfirmNo');
 
-                window.addEventListener('scroll', () => {
-                    if (window.scrollY > 0) {
-                        headerButtons.classList.add('hidden');
-                    } else {
-                        headerButtons.classList.remove('hidden');
-                    }
+        function read(storage) {
+            try { return storage.getItem(KEY) === '1'; } catch (e) { return false; }
+        }
+        function write(storage) {
+            try { storage.setItem(KEY, '1'); } catch (e) {}
+        }
 
-                    if (window.scrollY > 300) {
-                        scrollToTopButton.style.opacity = '1';
-                        scrollToTopButton.style.pointerEvents = 'auto';
-                    } else {
-                        scrollToTopButton.style.opacity = '0';
-                        scrollToTopButton.style.pointerEvents = 'none';
-                    }
-                });
+        if (read(window.localStorage) || read(window.sessionStorage)) return;
 
-                scrollToTopButton.addEventListener('mouseenter', () => {
-                    if (window.scrollY > 300) {
-                        scrollToTopButton.style.transform = 'translateY(-3px)';
-                    }
-                });
+        function showMain() {
+            confirmBox.hidden = true;
+            main.hidden = false;
+        }
+        function hide() { box.hidden = true; }
 
-                scrollToTopButton.addEventListener('mouseleave', () => {
-                    scrollToTopButton.style.transform = 'translateY(0)';
-                });
-
-                scrollToTopButton.addEventListener('click', () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: 'smooth'
-                    });
-                });
-            }
+        closeBtn.addEventListener('click', function () {
+            write(window.sessionStorage);
+            hide();
         });
-    </script>
 
-    <script src="knowledge_base/js/data.js"></script>
-    <script src="knowledge_base/js/main.js"></script>
+        neverBtn.addEventListener('click', function () {
+            main.hidden = true;
+            confirmBox.hidden = false;
+            noBtn.focus();
+        });
 
+        noBtn.addEventListener('click', function () {
+            showMain();
+            neverBtn.focus();
+        });
+
+        yesBtn.addEventListener('click', function () {
+            write(window.localStorage);
+            hide();
+        });
+
+        box.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            if (!confirmBox.hidden) { showMain(); neverBtn.focus(); }
+            else { closeBtn.click(); }
+        });
+
+        box.hidden = false;
+    })();
+</script>
 </body>
 </html>
