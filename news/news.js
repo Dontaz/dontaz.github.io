@@ -1,11 +1,5 @@
 const NEWS = [
     {
-        date: "2027-03-20",
-        title: "Обновление русификатора для игры «Wanderstop» (Версия 1.1)",
-        description: "Сделать фильную редактуру всего текста, перейти из категории «машинный перевод» в «ручной перевод».",
-        categories: ["Планы", "Моды"]
-    },
-    {
         date: "2027-03-01",
         title: "Обновление русификатора для игры «The Midnight Walk» (Версия 3.1)",
         description: "Глобальная переработка текста и исправление пунктуации в тексте.",
@@ -18,16 +12,40 @@ const NEWS = [
         categories: ["Планы", "Сайты"]
     },
     {
-        date: "2027-01-20",
+        date: "2027-02-20",
+        title: "Обновление русификатора для игры «Wanderstop» (Версия 1.1)",
+        description: "Сделать фильную редактуру всего текста, перейти из категории «машинный перевод» в «ручной перевод».",
+        categories: ["Планы", "Моды"]
+    },
+    {
+        date: "2027-01-26",
         title: "Обновление русификатора для игры «Wanderstop» (Версия 1.09)",
         description: "Отредактировать все строки диалогов персонажа Nana и с Nana; Отредактировать все строки диалогов персонажа Zenith и с Zenith.",
         categories: ["Планы", "Моды"]
     },
     {
-        date: "2026-12-10",
+        date: "2026-12-18",
         title: "Обновление русификатора для игры «Wanderstop» (Версия 1.08)",
         description: "Отредактировать все строки диалогов персонажа Ren и с Ren; Отредактировать все строки диалогов персонажа Rando и с Rando.",
         categories: ["Планы", "Моды"]
+    },
+    {
+        date: "2026-12-04",
+        title: "Обновление перевода основной страницы",
+        description: 'Вынес английскую версию сайта на отдельную страницу. Русская версия: <a href="https://dontaz.com/" target="_blank" rel="noopener">dontaz.com/</a>; Английская версия: <a href="https://dontaz.com/en.html" target="_blank" rel="noopener">dontaz.com/en.html</a>',
+        categories: ["Сайты"]
+    },
+    {
+        date: "2026-12-02",
+        title: "ПЕРЕЕЗД сайта «База знаний» на зеркалах",
+        description: 'Ссылка на базу знаний изменена у зеркал сайта (dontaz.com не затронут). Список: <a href="https://dontaz.github.io/" target="_blank" rel="noopener">dontaz.github.io/</a> → <a href="https://dontaz.github.io/knowledge-base" target="_blank" rel="noopener">dontaz.github.io/knowledge-base</a>; <a href="https://dontaz.vercel.app/" target="_blank" rel="noopener">dontaz.vercel.app/</a> → <a href="https://dontaz.vercel.app/knowledge-base" target="_blank" rel="noopener">dontaz.vercel.app/knowledge-base</a>; <a href="https://dontaz.pages.dev/" target="_blank" rel="noopener">dontaz.pages.dev/</a> → <a href="https://dontaz.pages.dev/knowledge-base" target="_blank" rel="noopener">dontaz.pages.dev/knowledge-base</a>',
+        categories: ["Сайты", "Инструменты"]
+    },
+    {
+        date: "2026-12-02",
+        title: "Улучшение сайта «База знаний»",
+        description: 'Улучшена кнопка «убрать из избранного»: на смартфонах она теперь видна всегда и увеличен размер; Изменён дизайн кнопки. Индикатор избранного уменьшен и перенесён в левый-верхний угол. Изменена иконка сайта. <a href="https://dontaz.com/knowledge-base" target="_blank" rel="noopener">dontaz.com/knowledge-base</a> / <a href="https://dontaz.github.io/knowledge-base" target="_blank" rel="noopener">dontaz.github.io/knowledge-base</a>',
+        categories: ["Сайты", "Инструменты"]
     },
     {
         date: "2026-11-27",
