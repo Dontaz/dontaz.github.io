@@ -24,10 +24,22 @@ const NEWS = [
         categories: ["Планы", "Моды"]
     },
     {
-        date: "2026-12-18",
+        date: "2026-12-25",
         title: "Обновление русификатора для игры «Wanderstop» (Версия 1.08)",
         description: "Отредактировать все строки диалогов персонажа Ren и с Ren; Отредактировать все строки диалогов персонажа Rando и с Rando.",
         categories: ["Планы", "Моды"]
+    },
+    {
+        date: "2026-12-13",
+        title: "Улучшение страниц с модами",
+        description: 'Улучшение дизайна страниц; Ускорение загрузки страниц; Страницы теперь корректно индексируются поисковыми системами (теперь их можно найти в поисковой выдаче. Пример страницы: <a href="https://dontaz.com/mods/the-midnight-walk" target="_blank" rel="noopener">dontaz.com/mods/the-midnight-walk</a>',
+        categories: ["Сайты", "Моды"]
+    },
+    {
+        date: "2026-12-12",
+        title: "Закрытие зеркала сайта на vercel",
+        description: 'Зеркало <a href="https://dontaz.vercel.app/" target="_blank" rel="noopener">dontaz.vercel.app/</a> условно удалено. Из-за частых проблем с деплоем стало сложно сохранять работоспособность сайта. Само зеркало будет продолжать работать, но стабильность не гарантирована (база знаний постоянно отваливается на vercel). Текущие рабочие ссылки: <a href="https://dontaz.com/" target="_blank" rel="noopener">dontaz.com/</a>, <a href="https://dontaz.github.io/" target="_blank" rel="noopener">dontaz.github.io/</a>, <a href="https://dontaz.pages.dev/" target="_blank" rel="noopener">dontaz.pages.dev/</a>',
+        categories: ["Сайты"]
     },
     {
         date: "2026-12-04",
