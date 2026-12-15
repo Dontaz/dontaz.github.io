@@ -30,6 +30,18 @@ const NEWS = [
         categories: ["Планы", "Моды"]
     },
     {
+        date: "2026-12-15",
+        title: "Новая страница на сайте: /mods",
+        description: 'Новая страница на сайте со списком всех моих модов. Ссылка на страницу: <a href="https://dontaz.com/mods" target="_blank" rel="noopener">dontaz.com/mods</a>',
+        categories: ["Сайты", "Моды"]
+    },
+    {
+        date: "2026-12-14",
+        title: "Обновление некоторых изображений на карточках персональной страницы",
+        description: 'Изменены изображения у некоторых карточек. Ссылка на страницу: <a href="https://dontaz.com/personal-page" target="_blank" rel="noopener">dontaz.com/personal-page</a>; Зеркало: <a href="https://dontaz.github.io/personal-page" target="_blank" rel="noopener">dontaz.github.io/personal-page</a>',
+        categories: ["Сайты"]
+    },
+    {
         date: "2026-12-13",
         title: "Улучшение страниц с модами",
         description: 'Улучшение дизайна страниц; Ускорение загрузки страниц; Страницы теперь корректно индексируются поисковыми системами (теперь их можно найти в поисковой выдаче. Пример страницы: <a href="https://dontaz.com/mods/the-midnight-walk" target="_blank" rel="noopener">dontaz.com/mods/the-midnight-walk</a>',
