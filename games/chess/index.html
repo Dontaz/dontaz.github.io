@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" id="theme-color" content="#1e1e2e">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Chess</title>
+  <meta name="description" content="Chess against Stockfish, running entirely in your browser.">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="favicon.png" type="image/png" sizes="96x96"></head>
+  <link rel="stylesheet" href="chess-game.css">
+</head>
+<body data-theme="mocha">
+  <main class="app">
+    <header class="header">
+      <h1 class="title" data-i18n="title">Chess</h1>
+      <div class="top-controls">
+        <button type="button" class="chip" id="theme-btn">Latte</button>
+        <button type="button" class="chip" id="lang-btn">Русский</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="board-area">
+        <div class="board-wrap">
+          <div class="board" id="board" role="grid"></div>
+          <div class="modal promo-modal hidden" id="promo">
+            <div class="modal-box">
+              <p class="modal-title" data-i18n="promoteTo">Promote to</p>
+              <div class="promo-options" id="promo-options"></div>
+            </div>
+          </div>
+          <div class="modal hidden" id="result">
+            <p class="result-title" id="result-title"></p>
+            <p class="result-sub" id="result-sub"></p>
+            <div class="result-actions">
+              <button type="button" class="btn" id="result-close" data-i18n="viewBoard">View board</button>
+              <button type="button" class="btn btn-primary" id="result-new" data-i18n="newGame">New game</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="status-card">
+          <p class="status-line" id="status-line">—</p>
+          <p class="status-sub" id="status-sub"></p>
+        </div>
+
+        <label class="field">
+          <span class="field-label" data-i18n="playAs">Play as</span>
+          <select class="select" id="side-select">
+            <option value="w" data-i18n="white">White</option>
+            <option value="b" data-i18n="black">Black</option>
+            <option value="random" data-i18n="random">Random</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label" data-i18n="level">Level</span>
+          <select class="select" id="level-select"></select>
+        </label>
+
+        <label class="checkbox-field">
+          <input type="checkbox" id="hints-toggle" checked>
+          <span data-i18n="showHints">Show legal moves</span>
+        </label>
+
+        <div class="buttons">
+          <button type="button" class="btn" id="undo-btn" data-i18n="undo">Undo</button>
+          <button type="button" class="btn" id="hint-btn" data-i18n="hint">Hint</button>
+          <button type="button" class="btn btn-primary" id="new-btn" data-i18n="newGame">New game</button>
+        </div>
+
+        <div class="moves-card">
+          <div class="moves-head">
+            <span data-i18n="moves">Moves</span>
+            <button type="button" class="link-btn" id="copy-btn" data-i18n="copyPgn">Copy PGN</button>
+          </div>
+          <ol class="moves-list" id="moves-list"></ol>
+        </div>
+
+        <p class="engine-card" id="engine-card"></p>
+      </aside>
+    </div>
+
+    <p class="privacy" data-i18n="privacy">Everything runs in your browser. The engine is downloaded once and then plays on your device — nothing about your games is sent to a server.</p>
+
+    <footer class="footer">
+      <p data-i18n-html="credits">Engine <strong>Stockfish</strong> by T. Romstad, M. Costalba, J. Kiiski, G. Linscott and contributors · WebAssembly build by <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener noreferrer">nmrugg / Chess.com</a> · <a href="licenses.txt" target="_blank" rel="noopener noreferrer">GPLv3</a></p>
+      <p data-i18n-html="credits2">Move generation by <a href="https://github.com/jhlywa/chess.js" target="_blank" rel="noopener noreferrer">chess.js</a> (Jeff Hlywa, BSD-2-Clause)</p>
+      <p class="footer-small" data-i18n-html="themeLine">Theme <a href="https://github.com/catppuccin/catppuccin" target="_blank" rel="noopener noreferrer">Catppuccin</a> (MIT) · <a href="https://dontaz.com" target="_blank" rel="noopener noreferrer">dontaz.com</a></p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="chess-game.js"></script>
+</body>
+</html>
