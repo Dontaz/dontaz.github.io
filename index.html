@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dontaz HUB</title>
-<meta name="description" content="Dontaz HUB with links">
+<title>Dontaz HUB — ссылки и инструменты</title>
+<meta name="description" content="Dontaz HUB с ссылками">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
@@ -379,6 +379,31 @@
         font-size: 14px;
     }
 
+    .card .name .ico {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+    }
+
+    .card .name .ico.on {
+        width: 1em;
+        height: 1em;
+    }
+
+    .card .name .ico img {
+        display: block;
+        width: 1em;
+        height: 1em;
+        object-fit: contain;
+        pointer-events: none;
+        -webkit-user-drag: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .card .name .ico.on .ico-fb { display: none; }
+
     .card .name .arrow {
         margin-left: auto;
         color: var(--muted);
@@ -678,10 +703,48 @@
     @media print {
         .notice { display: none !important; }
     }
+
+    .lang-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px 10px;
+        padding: 10px 16px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+    }
+    .lang-bar a {
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    .lang-bar a:hover,
+    .lang-bar a:focus-visible {
+        text-decoration-thickness: 2px;
+        outline: none;
+    }
+    @media print {
+        .lang-bar { display: none !important; }
+    }
 </style>
 </head>
 
 <body>
+    <div class="lang-bar" lang="en">
+        <span>This site is also available in English.</span>
+        <a href="en.html" hreflang="en">Open English version</a>
+    </div>
+
 <div class="wrap">
 
     <header>
@@ -692,15 +755,15 @@
                 <span></span><span></span><span></span>
             </button>
             <div class="nav-panel" id="navPanel">
-                <a class="head-link" href="/news" aria-label="News / Новости">news ⬗</a>
+                <a class="head-link" href="/news" aria-label="Новости">новости ⬗</a>
                 <div class="theme" id="theme">
                     <button class="theme-trigger" id="themeTrigger" type="button"
-                        aria-haspopup="true" aria-expanded="false">change theme ▼
+                        aria-haspopup="true" aria-expanded="false">смена темы ▼
                     </button>
                     <div class="theme-menu" id="themeMenu" role="menu" aria-labelledby="themeTrigger">
-                        <span class="theme-group">Site</span>
+                        <span class="theme-group">Сайт</span>
                         <button class="theme-opt" type="button" role="menuitemradio"
-                            aria-checked="true" data-theme="">Default
+                            aria-checked="true" data-theme="">По умолчанию
                         </button>
                         <button class="theme-opt" type="button" role="menuitemradio"
                             aria-checked="false" data-theme="ristretto">Ristretto
@@ -725,27 +788,33 @@
         </div>
     </header>
 
-    <p class="tagline">Start typing to filter</p>
+    <p class="tagline">Начните вводить текст, чтобы применить фильтр</p>
 
     <div class="search">
-        <input id="filter" type="search" placeholder="Search by name, description, domain…"
+        <input id="filter" type="search" placeholder="Поиск по названию, описанию, домену…"
             autocomplete="off" spellcheck="false" aria-label="Filter links">
         <kbd>/</kbd>
     </div>
 
-    <div class="empty" id="empty">No results found.</div>
+    <div class="empty" id="empty">Результаты не найдены.</div>
 
-    <h2>Support me / Поддержать меня</h2>
+    <h2>Поддержать меня</h2>
         <div class="grid">
 
             <a class="card" href="https://boosty.to/dontaz" target="_blank" rel="noopener">
-                <span class="name">💲 Boosty</span>
+                <span class="name"><span class="ico" data-src="latte: icons/Boosty_Color.svg; default macchiato frappe mocha ristretto: icons/Boosty_Color.svg; icons/Boosty_Color.svg">💲</span>Boosty</span>
                 <span class="desc"></span>
                 <span class="host">boosty.to/dontaz</span>
             </a>
 
+            <a class="card" href="https://donatty.com/dontaz" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="latte: icons/Donatty_Black.svg; default macchiato frappe mocha ristretto: icons/Donatty_White.svg; icons/Boosty_Color.svg">💲</span>Donatty</span>
+                <span class="desc"></span>
+                <span class="host">donatty.com/dontaz</span>
+            </a>
+
             <a class="card" href="https://www.donationalerts.com/r/dontaz" target="_blank" rel="noopener">
-                <span class="name">💲 DonationAlerts</span>
+                <span class="name"><span class="ico" data-src="latte: icons/DonationAlerts_Color.svg; default macchiato frappe mocha ristretto: icons/DonationAlerts_Color.svg; icons/DonationAlerts_Color.svg">💲</span>DonationAlerts</span>
                 <span class="desc"></span>
                 <span class="host">donationalerts.com/r/dontaz</span>
             </a>
@@ -753,161 +822,161 @@
         </div>
 
 
-    <h2>Tools / Инструменты</h2>
+    <h2>Инструменты</h2>
         <div class="grid">
 
-            <a class="card" href="https://dontaz.com/knowledge-base" target="_blank" rel="noopener">
-                <span class="name">📚 Knowledge base / База знаний</span>
-                <span class="desc">A knowledge base with recommended reading and information sources on various topics / База знаний с рекомендуемой литературой и источниками информации по различным темам</span>
-                <span class="host">dontaz.com/knowledge-base</span>
+            <a class="card" href="https://dontaz.github.io/knowledge-base" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="knowledge-base/favicon.svg">📚</span>База знаний</span>
+                <span class="desc">База знаний с рекомендуемой литературой и источниками информации по различным темам</span>
+                <span class="host">dontaz.github.io/knowledge-base</span>
             </a>
 
-            <a class="card" href="https://dontaz.com/image-support" target="_blank" rel="noopener">
-                <span class="name">🖼️ Image Support Test / Тест декодера изображений</span>
-                <span class="desc">Check which image formats your browser can decode / Проверьте, какие форматы изображений декодирует ваш браузер</span>
-                <span class="host">dontaz.com/image-support</span>
+            <a class="card" href="https://dontaz.github.io/image-support" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="image-support/favicon.svg">🖼️</span>Тест декодера изображений</span>
+                <span class="desc">Проверьте, какие форматы изображений декодирует ваш браузер</span>
+                <span class="host">dontaz.github.io/image-support</span>
             </a>
 
-            <a class="card" href="https://dontaz.com/video-support" target="_blank" rel="noopener">
-                <span class="name">🎦 Video Support Test / Тест декодера видео</span>
-                <span class="desc">Check which video formats your browser can decode / Проверьте, какие форматы видео декодирует ваш браузер</span>
-                <span class="host">dontaz.com/video-support</span>
+            <a class="card" href="https://dontaz.github.io/video-support" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="video-support/favicon.svg">🎦</span>Тест декодера видео</span>
+                <span class="desc">Проверьте, какие форматы видео декодирует ваш браузер</span>
+                <span class="host">dontaz.github.io/video-support</span>
             </a>
 
-            <a class="card" href="https://dontaz.com/dice" target="_blank" rel="noopener">
-                <span class="name">🎲 Dice Roller / Дайс-роллер</span>
-                <span class="desc">Dice roller for D&amp;D and board games: d4, d6, d8, d10, d12, d20, d100 and custom dice / Бросок кубиков для D&amp;D и настольных игр: d4, d6, d8, d10, d12, d20, d100 и кастомные дайсы</span>
-                <span class="host">dontaz.com/dice</span>
+            <a class="card" href="https://dontaz.github.io/dice" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="dice/favicon.svg">🎲</span>Дайс-роллер</span>
+                <span class="desc">Бросок кубиков для D&amp;D и настольных игр: d4, d6, d8, d10, d12, d20, d100 и кастомные дайсы</span>
+                <span class="host">dontaz.github.io/dice</span>
             </a>
 
-            <a class="card" href="https://dontaz.com/simple-chart-builder" target="_blank" rel="noopener">
-                <span class="name">📊 Simple Chart Builder / Конструктор графиков</span>
-                <span class="desc">A simple chart builder / Простой конструктор графиков</span>
-                <span class="host">dontaz.com/simple-chart-builder</span>
+            <a class="card" href="https://dontaz.github.io/simple-chart-builder" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="latte: icons/Chart_Black.svg; default macchiato frappe mocha ristretto: icons/Chart_White.svg; icons/Chart_White.svg">📊</span>Конструктор графиков</span>
+                <span class="desc">Простой конструктор графиков</span>
+                <span class="host">dontaz.github.io/simple-chart-builder</span>
             </a>
 
-            <a class="card" href="https://dontaz.com/randomizer" target="_blank" rel="noopener">
-                <span class="name">🎲 Randomizer / Генератор случайных чисел и строк</span>
-                <span class="desc">The system supports generating numbers and lines from files in the following formats: «.tsv, .tab, .csv, .txt.» / Поддерживается генерация чисел и строчек из файлов в форматах «.tsv, .tab, .csv, .txt».</span>
-                <span class="host">dontaz.com/randomizer</span>
+            <a class="card" href="https://dontaz.github.io/randomizer" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="randomizer/favicon.svg">🎲</span>Генератор случайных чисел и строк</span>
+                <span class="desc">Поддерживается генерация чисел и строчек из файлов в форматах «.tsv, .tab, .csv, .txt».</span>
+                <span class="host">dontaz.github.io/randomizer</span>
             </a>
 
-            <a class="card" href="https://dontaz.com/qr-generator" target="_blank" rel="noopener">
-                <span class="name">🔳 QR Code Generator  / Генератор QR кодов</span>
+            <a class="card" href="https://dontaz.github.io/qr-generator" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="latte: icons/QR-Code_Black.svg; default macchiato frappe mocha ristretto: icons/QR-Code_White.svg; icons/QR-Code_Black.svg">🔳</span>Генератор QR кодов</span>
                 <span class="desc"></span>
-                <span class="host">dontaz.com/qr-generator</span>
+                <span class="host">dontaz.github.io/qr-generator</span>
             </a>
 
-            <a class="card" href="https://dontaz.com/reader" target="_blank" rel="noopener">
-                <span class="name">📖 Book Reader  / Читалка книг</span>
+            <a class="card" href="https://dontaz.github.io/reader" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="reader/favicon.svg">📖</span>Читалка книг</span>
                 <span class="desc"></span>
-                <span class="host">dontaz.com/reader</span>
+                <span class="host">dontaz.github.io/reader</span>
             </a>
 
-            <a class="card" href="https://dontaz.com/alt-codes" target="_blank" rel="noopener">
-                <span class="name">♥︎ Alt Codes  / Alt коды</span>
-                <span class="desc">Alt Codes Cheat Sheet / Шпаргалка с Alt кодами</span>
-                <span class="host">dontaz.com/alt-codes</span>
+            <a class="card" href="https://dontaz.github.io/alt-codes" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="alt-codes/favicon.svg">♥︎</span>Alt коды</span>
+                <span class="desc">Шпаргалка с Alt кодами</span>
+                <span class="host">dontaz.github.io/alt-codes</span>
             </a>
 
-            <a class="card" href="https://dontaz.com/timer" target="_blank" rel="noopener">
-                <span class="name">⏰ Timer &amp; Stopwatch / Таймер &amp; Секундомер</span>
-                <span class="host">dontaz.com/timer</span>
+            <a class="card" href="https://dontaz.github.io/timer" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="timer/favicon.svg">⏰</span>Таймер &amp; Секундомер</span>
+                <span class="host">dontaz.github.io/timer</span>
             </a>
 
         </div>
 
 
-    <h2>About me / Обо мне</h2>
+    <h2>Обо мне</h2>
         <div class="grid">
 
-            <a class="card" href="https://dontaz.com/personal-page" target="_blank" rel="noopener">
-                <span class="name">ℹ️ My Personal Page / Моя личная страница</span>
+            <a class="card" href="https://dontaz.github.io/personal-page" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="personal-page/favicon.svg">ℹ️</span>Моя личная страница</span>
                 <span class="desc"></span>
-                <span class="host">dontaz.com/personal-page</span>
+                <span class="host">dontaz.github.io/personal-page</span>
             </a>
 
             <a class="card" href="https://github.com/Dontaz" target="_blank" rel="noopener">
-                <span class="name">🐈‍⬛ My GitHub Profile / Мой GitHub профиль</span>
+                <span class="name"><span class="ico" data-src="latte: icons/GitHub_Black.svg; default macchiato frappe mocha ristretto: icons/GitHub_White.svg; icons/GitHub_Black.svg">🐈‍⬛</span>Мой GitHub профиль</span>
                 <span class="desc"></span>
                 <span class="host">github.com/Dontaz</span>
             </a>
 
             <a class="card" href="https://www.youtube.com/@Dontaz" target="_blank" rel="noopener">
-                <span class="name">▶️ My YouTube Profile / Мой YouTube профиль</span>
+                <span class="name"><span class="ico" data-src="latte: icons/YouTube_Red.svg; default macchiato frappe mocha ristretto: icons/YouTube_Red.svg; icons/YouTube_Red.svg">▶️</span>Мой YouTube профиль</span>
                 <span class="desc"></span>
                 <span class="host">youtube.com/@Dontaz</span>
             </a>
 
             <a class="card" href="https://steamcommunity.com/id/dontaz/" target="_blank" rel="noopener">
-                <span class="name">🎮 My Steam Profile / Мой Steam профиль</span>
+                <span class="name"><span class="ico" data-src="icons/Steam.svg">🎮</span>Мой Steam профиль</span>
                 <span class="desc"></span>
                 <span class="host">steamcommunity.com/id/dontaz</span>
             </a>
 
-            <a class="card" href="https://dontaz.com/top" target="_blank" rel="noopener">
-                <span class="name">🥇 My Tier Lists / Мои оценки (игры и фильмы)</span>
+            <a class="card" href="https://dontaz.github.io/top" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="top/favicon.svg">🥇</span>Мои оценки (игры и фильмы)</span>
                 <span class="desc"></span>
-                <span class="host">dontaz.com/top</span>
+                <span class="host">dontaz.github.io/top</span>
             </a>
 
         </div>
 
 
-    <h2>Mods / Моды</h2>
+    <h2>Моды</h2>
         <div class="grid">
 
-            <a class="card" href="https://dontaz.com/mods" target="_blank" rel="noopener">
-                <span class="name">📥 Список всех моих модов</span>
+            <a class="card" href="https://dontaz.github.io/mods" target="_blank" rel="noopener">
+                <span class="name"><span class="ico" data-src="mods/data/favicon.svg">📥</span>Список всех моих модов</span>
                 <span class="desc"></span>
-                <span class="host">dontaz.com/mods</span>
+                <span class="host">dontaz.github.io/mods</span>
             </a>
             
             <a class="card" href="https://dontaz.com/mods/the-midnight-walk" target="_blank" rel="noopener">
-                <span class="name">📥 «The Midnight Walk» RU mod / Русификатор для «The Midnight Walk»</span>
+                <span class="name"><span class="ico" data-src="mods/favicon.svg">📥</span>Русификатор для «The Midnight Walk»</span>
                 <span class="desc"></span>
                 <span class="host">dontaz.com/mods/the-midnight-walk</span>
             </a>
 
             <a class="card" href="https://dontaz.com/mods/gloomy-eyes" target="_blank" rel="noopener">
-                <span class="name">📥 «Gloomy Eyes» RU mod / Русификатор для «Gloomy Eyes»</span>
+                <span class="name"><span class="ico" data-src="mods/favicon.svg">📥</span>Русификатор для «Gloomy Eyes»</span>
                 <span class="desc"></span>
                 <span class="host">dontaz.com/mods/gloomy-eyes</span>
             </a>
 
             <a class="card" href="https://dontaz.com/mods/wanderstop" target="_blank" rel="noopener">
-                <span class="name">📥 «Wanderstop» RU mod / Русификатор для «Wanderstop»</span>
+                <span class="name"><span class="ico" data-src="mods/favicon.svg">📥</span>Русификатор для «Wanderstop»</span>
                 <span class="desc"></span>
                 <span class="host">dontaz.com/mods/wanderstop</span>
             </a>
 
             <a class="card" href="https://dontaz.com/mods/tukoni-fk" target="_blank" rel="noopener">
-                <span class="name">📥 «Tukoni: Forest Keepers» RU mod / Русификатор для «Tukoni: Forest Keepers»</span>
+                <span class="name"><span class="ico" data-src="mods/favicon.svg">📥</span>Русификатор для «Tukoni: Forest Keepers»</span>
                 <span class="desc"></span>
                 <span class="host">dontaz.com/mods/tukoni-fk</span>
             </a>
 
             <a class="card" href="https://dontaz.com/mods/catfall-demo" target="_blank" rel="noopener">
-                <span class="name">📥 «Catfall Demo» RU mod / Русификатор для «Catfall Demo»</span>
+                <span class="name"><span class="ico" data-src="mods/favicon.svg">📥</span>Русификатор для «Catfall Demo»</span>
                 <span class="desc"></span>
                 <span class="host">dontaz.com/mods/catfall-demo</span>
             </a>
 
         </div>
 
-    <h2>Games / Игры</h2>
+    <h2>Игры</h2>
         <div class="grid">
 
             <a class="card" href="https://dontaz.com/games/chess" target="_blank" rel="noopener">
-                <span class="name">♞ Chess / Шахматы</span>
+                <span class="name"><span class="ico" data-src="games/chess/favicon.svg">♞</span>Шахматы</span>
                 <span class="desc"></span>
-                <span class="host">dontaz.com/games/chess</span>
+                <span class="host">dontaz.github.io/games/chess</span>
             </a>
 
             <a class="card" href="https://dontaz.com/games/2048" target="_blank" rel="noopener">
-                <span class="name">🎮 2048</span>
+                <span class="name"><span class="ico" data-src="games/2048/favicon.svg">🎮</span>2048</span>
                 <span class="desc"></span>
-                <span class="host">dontaz.com/games/2048</span>
+                <span class="host">dontaz.github.io/games/2048</span>
             </a>
 
         </div>
@@ -932,7 +1001,7 @@
     const empty   = document.getElementById('empty');
     const counter = document.getElementById('counter');
 
-    counter.textContent = cards.length + ' links';
+    counter.textContent = cards.length + ' карточек';
     document.getElementById('stamp').textContent =
         new Date().toLocaleDateString('en-CA');
 
@@ -955,7 +1024,7 @@
     });
 
     empty.classList.toggle('on', shown === 0);
-    counter.textContent = (q ? shown + ' of ' : '') + cards.length + ' links';
+    counter.textContent = (q ? shown + ' из ' : '') + cards.length + ' карточек';
   }
 
     input.addEventListener('input', applyFilter);
@@ -1063,6 +1132,92 @@
             burger.focus();
         }
     });
+
+    const icons    = Array.from(document.querySelectorAll('.ico[data-src]'));
+    const iconSets = new Map();
+    const iconHold = [];
+
+    function parseIconSpec(spec) {
+        const map = new Map();
+        spec.split(';').forEach(chunk => {
+            const part = chunk.trim();
+            if (!part) return;
+            const m = part.match(/^([\w*\s,-]+?)\s*:\s*(\S[\s\S]*)$/);
+            if (!m || m[2].charAt(0) === '/') { map.set('*', part); return; }
+            const url = m[2].trim();
+            m[1].split(/[\s,]+/).filter(Boolean).forEach(name => {
+                map.set(name.toLowerCase(), url);
+            });
+        });
+        return map;
+    }
+
+    function iconSet(el) {
+        if (!iconSets.has(el)) {
+            iconSets.set(el, parseIconSpec(el.getAttribute('data-src') || ''));
+        }
+        return iconSets.get(el);
+    }
+
+    function iconUrl(el) {
+        const map   = iconSet(el);
+        const theme = (root.getAttribute('data-theme') || '').toLowerCase();
+        if (map.has(theme)) return map.get(theme);
+        if (map.has('default')) return map.get('default');
+        if (map.has('*')) return map.get('*');
+        return '';
+    }
+
+    function paintIcon(el) {
+        const url = iconUrl(el);
+        let img   = el.querySelector('img');
+
+        if (!url) {
+            if (img) img.remove();
+            el.classList.remove('on');
+            return;
+        }
+
+        if (!img) {
+            let fb = el.querySelector('.ico-fb');
+            if (!fb) {
+                fb = document.createElement('span');
+                fb.className = 'ico-fb';
+                while (el.firstChild) fb.appendChild(el.firstChild);
+                el.appendChild(fb);
+            }
+
+            img = document.createElement('img');
+            img.alt = '';
+            img.decoding = 'async';
+            img.draggable = false;
+            img.addEventListener('error', () => {
+                img.remove();
+                el.classList.remove('on');
+            });
+            el.insertBefore(img, el.firstChild);
+        }
+
+        if (img.getAttribute('src') !== url) img.setAttribute('src', url);
+        el.classList.add('on');
+    }
+
+    const iconSeen = new Set();
+
+    icons.forEach(el => {
+        iconSet(el).forEach(url => {
+            if (iconSeen.has(url)) return;
+            iconSeen.add(url);
+            const im = new Image();
+            im.src = url;
+            iconHold.push(im);
+        });
+    });
+
+    icons.forEach(paintIcon);
+
+    new MutationObserver(() => icons.forEach(paintIcon))
+        .observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 </script>
 <script>
     (function () {
