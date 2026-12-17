@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="ristretto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DONTAZ/MODS — моды и русификаторы</title>
+<meta name="description" content="Моды и русификаторы от Dontaz: список с описанием, инструкциями по установке и ссылками на скачивание.">
+<link rel="canonical" href="https://dontaz.com/mods/">
+<link rel="icon" href="/mods/data/favicon.ico" sizes="32x32">
+<link rel="icon" href="/mods/data/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/mods/data/favicon.png" type="image/png" sizes="96x96">
+<link rel="alternate" hreflang="ru" href="https://dontaz.com/mods/">
+<link rel="alternate" hreflang="x-default" href="https://dontaz.com/mods/">
+
+<style>
+    @font-face {
+        font-family: 'Montserrat';
+        src: url('/fonts/Montserrat-Variable.woff2') format('woff2');
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('/fonts/JetBrainsMono-Variable.woff2') format('woff2');
+        font-weight: 100 800;
+        font-display: swap;
+    }
+
+    :root {
+        color-scheme: dark;
+
+        --creole:          #1F0E04;
+        --strong-maroon:   #431307;
+        --primitive-red:   #932C0D;
+        --dairy-cream:     #FCE4BE;
+        --special-orange:  #ED7B35;
+
+        --bg:        var(--creole);
+        --surface:   #2B1006;
+        --surface-h: #5B1A09;
+        --border:    var(--strong-maroon);
+        --border-h:  var(--primitive-red);
+        --text:      var(--dairy-cream);
+        --muted:     #BB9B7E;
+        --faint:     #8E7961;
+        --accent:    var(--special-orange);
+        --shadow:    0 12px 32px rgba(0, 0, 0, .5);
+        --radius:    10px;
+        --wm-strength: .14;
+
+        --font: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
+                "Helvetica Neue", Arial, sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+        --pad-top: 56px;
+        --pad-x: 24px;
+
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        margin: 0;
+        padding: var(--pad-top) var(--pad-x) 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 15px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+        background: var(--primitive-red);
+        color: var(--dairy-cream);
+    }
+
+    .wrap {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 880px;
+        margin: 0 auto;
+    }
+
+    header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 8px;
+    }
+
+    h1 {
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    h1 .home {
+        color: inherit;
+        text-decoration: none;
+        transition: color .15s ease;
+    }
+
+    h1 .home:hover,
+    h1 .home:focus-visible {
+        color: var(--accent);
+        outline: none;
+    }
+
+    h1 .seg {
+        color: var(--muted);
+    }
+
+    h1 .dot {
+        color: var(--accent);
+        animation: blink 1.4s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+        0%, 45%, 100% { opacity: 1; }
+        50%, 95% { opacity: .25; }
+    }
+
+    .tagline {
+        margin: 0 0 22px;
+        max-width: 62ch;
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .search {
+        position: relative;
+        margin-bottom: 26px;
+    }
+
+    .search input {
+        width: 100%;
+        padding: 11px 40px 11px 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        outline: none;
+        transition: border-color .15s ease, background .15s ease;
+    }
+
+    .search input::placeholder { color: var(--faint); }
+
+    .search input:focus {
+        border-color: var(--border-h);
+        background: var(--surface-h);
+    }
+
+    .search kbd {
+        position: absolute;
+        top: 50%;
+        right: 11px;
+        transform: translateY(-50%);
+        padding: 2px 6px;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        pointer-events: none;
+    }
+
+    h2 {
+        margin: 36px 0 14px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    h2:first-of-type { margin-top: 0; }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 12px;
+    }
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        text-decoration: none;
+        color: inherit;
+        transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+        background: var(--surface-h);
+        border-color: var(--border-h);
+        transform: translateY(-1px);
+        outline: none;
+    }
+
+    .card-image {
+        position: relative;
+        display: block;
+        flex-shrink: 0;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: linear-gradient(135deg, #2B1006 0%, #431307 55%, #6B1C08 100%);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .card-image .ph {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        display: grid;
+        place-items: center;
+        font-family: var(--mono);
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: .24em;
+        text-transform: uppercase;
+        color: rgba(252, 228, 190, .26);
+        user-select: none;
+    }
+
+    .card-image img {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        user-select: none;
+        pointer-events: none;
+        transition: transform .4s ease;
+    }
+
+    .card:hover .card-image img { transform: scale(1.05); }
+
+    .card-image::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        height: 44%;
+        background: linear-gradient(to bottom, transparent, rgba(31, 14, 4, .6));
+        pointer-events: none;
+    }
+
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        padding: 13px 16px 15px;
+    }
+
+    .card .name {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 15px;
+    }
+
+    .card .name .arrow {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 13px;
+        opacity: 0;
+        transform: translateX(-3px);
+        transition: opacity .15s ease, transform .15s ease;
+    }
+
+    .card:hover .arrow,
+    .card:focus-visible .arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .card .desc {
+        margin-top: 6px;
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .card .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+    }
+
+    .card .tag {
+        padding: 2px 8px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: var(--muted);
+        transition: color .15s ease, border-color .15s ease;
+    }
+
+    .card:hover .tag {
+        color: var(--text);
+        border-color: var(--border-h);
+    }
+
+    .card .tag.lang { color: var(--accent); border-color: var(--primitive-red); }
+
+    .card .host {
+        display: block;
+        margin-top: auto;
+        padding-top: 12px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--faint);
+        overflow-wrap: anywhere;
+    }
+
+    .empty {
+        display: none;
+        padding: 28px 0;
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .empty.on { display: block; }
+
+    footer {
+        margin-top: 44px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--faint);
+    }
+
+    footer a {
+        color: inherit;
+        text-decoration: none;
+        transition: color .15s ease;
+    }
+
+    footer a:hover { color: var(--text); }
+
+    .wordmark-box {
+        margin-top: auto;
+        padding-top: 28px;
+    }
+
+    .wordmark {
+        display: block;
+        font-family: var(--font);
+        font-weight: 900;
+        font-size: min(calc(21.679vw - 10.406px), 190.775px);
+        line-height: .72;
+        height: .48em;
+        overflow: hidden;
+        white-space: nowrap;
+        letter-spacing: 0;
+        font-kerning: normal;
+        text-transform: uppercase;
+        text-indent: calc(min(1vw - 0.48px, 8.8px) - 0.057em);
+        color: var(--text);
+        opacity: var(--wm-strength);
+        user-select: none;
+        -webkit-user-select: none;
+        pointer-events: none;
+        -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
+                mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+        h1 .dot { animation: none !important; }
+        .card:hover .card-image img { transform: none; }
+    }
+
+    @media (max-width: 768px) {
+        .card-image img { object-position: center center; }
+    }
+
+    @media (max-width: 520px) {
+        body { --pad-top: 36px; --pad-x: 16px; }
+
+        header { align-items: center; flex-wrap: wrap; }
+        h1 { font-size: 20px; letter-spacing: .1em; white-space: normal; }
+
+        .grid { grid-template-columns: 1fr; }
+
+        .wordmark {
+            font-size: min(calc(21.679vw - 6.937px), 190.775px);
+            text-indent: calc(min(1vw - 0.32px, 8.8px) - 0.057em);
+        }
+        .wordmark-box { padding-top: 20px; }
+    }
+
+    @media print {
+        .wordmark-box { display: none; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+    <header>
+        <h1>
+            <a class="home" href="https://dontaz.com" title="На главную — dontaz.com">DONTAZ</a><span class="seg">/MODS</span><span class="dot">.</span>
+        </h1>
+    </header>
+
+    <p class="tagline">
+        Моды и русификаторы, которые я делаю и поддерживаю. Нажмите на карточку — там описание,
+        инструкция по установке и ссылки на скачивание.
+    </p>
+
+    <div class="search">
+        <input id="filter" type="search" placeholder="Поиск по названию, игре, описанию…"
+                autocomplete="off" spellcheck="false" aria-label="Поиск по модам">
+        <kbd>/</kbd>
+    </div>
+
+    <div class="empty" id="empty">Ничего не найдено. Попробуйте другой запрос.</div>
+
+    <h2>Русификаторы</h2>
+
+    <div class="grid">
+
+        <a class="card" href="/mods/the-midnight-walk">
+            <span class="card-image">
+                <span class="ph">The Midnight Walk</span>
+                <img src="the-midnight-walk/img/main_img.webp" alt="The Midnight Walk — русификатор"
+                    width="600" height="338" loading="lazy" decoding="async"
+                    onerror="this.style.display='none'">
+            </span>
+            <span class="card-body">
+                <span class="name">
+                    Русификатор для игры The Midnight Walk
+                </span>
+                <span class="desc">
+                    Перевод на русский язык: интерфейс, субтитры и текстуры. Есть автоматический установщик и архив для установки вручную.
+                </span>
+                <span class="tags">
+                    <span class="tag lang">Русификатор</span>
+                    <span class="tag">PC</span>
+                    <span class="tag">Steam Deck</span>
+                </span>
+                <span class="host">dontaz.com/mods/the-midnight-walk</span>
+            </span>
+        </a>
+
+        <a class="card" href="/mods/wanderstop">
+            <span class="card-image">
+                <span class="ph">Wanderstop</span>
+                <img src="/personal-page/images/wanderstop_ru.webp" alt="Wanderstop — русификатор"
+                    width="600" height="338" loading="lazy" decoding="async"
+                    onerror="this.style.display='none'">
+            </span>
+            <span class="card-body">
+                <span class="name">
+                    Русификатор для игры Wanderstop
+                </span>
+                <span class="desc">
+                    Перевод на русский язык: интерфейс и субтитры. Есть автоматический установщик и архив для установки вручную.
+                </span>
+                <span class="tags">
+                    <span class="tag lang">Русификатор</span>
+                    <span class="tag">PC</span>
+                    <span class="tag">Steam Deck</span>
+                    <span class="tag">Switch</span>
+                    <span class="tag">В работе</span>
+                </span>
+                <span class="host">dontaz.com/mods/wanderstop</span>
+            </span>
+        </a>
+
+        <a class="card" href="/mods/tukoni-fk">
+            <span class="card-image">
+                <span class="ph">Tukoni FK</span>
+                <img src="/personal-page/images/tukoni_ru.webp" alt="Tukoni: Forest Keepers — русификатор"
+                    width="600" height="338" loading="lazy" decoding="async"
+                    onerror="this.style.display='none'">
+            </span>
+            <span class="card-body">
+                <span class="name">
+                    Русификатор для игры Tukoni: Forest Keepers
+                </span>
+                <span class="desc">
+                    Перевод на русский язык: интерфейс и субтитры, перевод текстур не требуется. Есть автоматический установщик и архив для установки вручную.
+                </span>
+                <span class="tags">
+                    <span class="tag lang">Русификатор</span>
+                    <span class="tag">PC</span>
+                    <span class="tag">Steam Deck</span>
+                </span>
+                <span class="host">dontaz.com/mods/tukoni-fk</span>
+            </span>
+        </a>
+
+        <a class="card" href="/mods/gloomy-eyes">
+            <span class="card-image">
+                <span class="ph">Gloomy Eyes</span>
+                <img src="/personal-page/images/gloomy-eyes_ru.webp" alt="Gloomy Eyes — русификатор"
+                    width="600" height="338" loading="lazy" decoding="async"
+                    onerror="this.style.display='none'">
+            </span>
+            <span class="card-body">
+                <span class="name">
+                    Русификатор для игры Gloomy Eyes
+                </span>
+                <span class="desc">
+                    Перевод на русский язык: интерфейс и субтитры. Есть автоматический установщик и архив для установки вручную.
+                </span>
+                <span class="tags">
+                    <span class="tag lang">Русификатор</span>
+                    <span class="tag">PC</span>
+                    <span class="tag">Steam Deck</span>
+                </span>
+                <span class="host">dontaz.com/mods/gloomy-eyes</span>
+            </span>
+        </a>
+
+        <a class="card" href="/mods/catfall-demo">
+            <span class="card-image">
+                <span class="ph">Catfall (Demo)</span>
+                <img src="/personal-page/images/catfall_demo_ru.webp" alt="Catfall (demo) — русификатор"
+                    width="600" height="338" loading="lazy" decoding="async"
+                    onerror="this.style.display='none'">
+            </span>
+            <span class="card-body">
+                <span class="name">
+                    Русификатор для демо версии игры Catfall
+                </span>
+                <span class="desc">
+                    Перевод на русский язык: интерфейс и субтитры. Есть архив для установки вручную.
+                </span>
+                <span class="tags">
+                    <span class="tag lang">Русификатор</span>
+                    <span class="tag">PC</span>
+                </span>
+                <span class="host">dontaz.com/mods/catfall-demo</span>
+            </span>
+        </a>
+
+        <a class="card" href="/mods/thank-you-bus-driver">
+            <span class="card-image">
+                <span class="ph">TY Bus Driver</span>
+                <img src="/personal-page/images/thank-you-bus-driver.webp" alt="Thank You Bus Driver — русификатор"
+                    width="600" height="338" loading="lazy" decoding="async"
+                    onerror="this.style.display='none'">
+            </span>
+            <span class="card-body">
+                <span class="name">
+                    Русификатор для игры Thank You Bus Driver
+                </span>
+                <span class="desc">
+                    Перевод на русский язык: интерфейс, субтитры и текстуры.
+                </span>
+                <span class="tags">
+                    <span class="tag lang">Русификатор</span>
+                    <span class="tag">PC</span>
+                    <span class="tag">Steam Deck</span>
+                    <span class="tag">В планах</span>
+                </span>
+                <span class="host">dontaz.com/mods/thank-you-bus-driver</span>
+            </span>
+        </a>
+
+    </div>
+
+    <h2>Инструкции для разработчиков и мододелов</h2>
+
+    <div class="grid">
+
+        <a class="card" href="/mods/tukoni-fk/how-to-translate">
+            <span class="card-image">
+                <span class="ph">Tukoni FK (Dev)</span>
+                <img src="/personal-page/images/tukoni_ru.webp" alt="Tukoni: Forest Keepers — инструкция для разработчиков"
+                    width="600" height="338" loading="lazy" decoding="async"
+                    onerror="this.style.display='none'">
+            </span>
+            <span class="card-body">
+                <span class="name">
+                    Как сделать свою локализацию для Tukoni: Forest Keepers
+                </span>
+                <span class="desc">
+                    Инструкция для разработчиков модификаций для игры о том, как сделать свой мод на локализацию.
+                </span>
+                <span class="tags">
+                    <span class="tag lang">Инструкция</span>
+                    <span class="tag">PC</span>
+                    <span class="tag">Windows</span>
+                </span>
+                <span class="host">dontaz.com/mods/tukoni-fk/how-to-translate</span>
+            </span>
+        </a>
+
+        <a class="card" href="/mods/thank-you-bus-driver/how-to-translate">
+            <span class="card-image">
+                <span class="ph">TYBD (dev)</span>
+                <img src="/personal-page/images/thank-you-bus-driver.webp" alt="Thank You Bus Driver — инструкция для разработчиков"
+                    width="600" height="338" loading="lazy" decoding="async"
+                    onerror="this.style.display='none'">
+            </span>
+            <span class="card-body">
+                <span class="name">
+                    Как сделать свою локализацию для Thank You Bus Driver
+                </span>
+                <span class="desc">
+                    Инструкция для разработчиков модификаций для игры о том, как сделать свой мод на локализацию.
+                </span>
+                <span class="tags">
+                    <span class="tag lang">Инструкция</span>
+                    <span class="tag">PC</span>
+                    <span class="tag">Windows</span>
+                </span>
+                <span class="host">dontaz.com/mods/thank-you-bus-driver/how-to-translate</span>
+            </span>
+        </a>
+
+    </div>
+
+    <footer>
+        <span>Dontaz/MODS · ≽^•⩊•^≼</span>
+        <span id="stamp"></span>
+    </footer>
+
+    <div class="wordmark-box" aria-hidden="true">
+        <div class="wordmark">DONTAZ</div>
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var input = document.getElementById('filter');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+    var grids = Array.prototype.slice.call(document.querySelectorAll('.grid'));
+    var empty = document.getElementById('empty');
+
+    function applyFilter() {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0;
+
+        cards.forEach(function (card) {
+            var hit = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+            card.style.display = hit ? '' : 'none';
+            if (hit) shown++;
+        });
+
+        grids.forEach(function (grid) {
+            var group = grid.querySelectorAll('.card');
+            var any = Array.prototype.some.call(group, function (c) {
+                return c.style.display !== 'none';
+            });
+
+            grid.style.display = any ? '' : 'none';
+
+            var head = grid.previousElementSibling;
+            if (head && head.tagName === 'H2') head.style.display = any ? '' : 'none';
+        });
+
+        empty.classList.toggle('on', shown === 0);
+    }
+
+    input.addEventListener('input', applyFilter);
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && document.activeElement !== input) {
+            e.preventDefault();
+            input.focus();
+        }
+        if (e.key === 'Escape' && document.activeElement === input) {
+            input.value = '';
+            applyFilter();
+            input.blur();
+        }
+    });
+
+    document.getElementById('stamp').textContent =
+        new Date().toLocaleDateString('en-CA');
+})();
+</script>
+
+</body>
+</html>
