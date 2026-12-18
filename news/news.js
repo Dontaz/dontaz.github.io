@@ -30,6 +30,24 @@ const NEWS = [
         categories: ["Планы", "Моды"]
     },
     {
+        date: "2026-12-18",
+        title: "Фикс для сайта «Тест декодера видео (Video Support Test)»",
+        description: 'Исправлен тест на многих смартфонах. Сайт: <a href="https://dontaz.com/video-support" target="_blank" rel="noopener">dontaz.com/video-support</a>',
+        categories: ["Сайты", "Инструменты"]
+    },
+    {
+        date: "2026-12-16",
+        title: "Иконки у карточек на главной странице",
+        description: 'У карточек в Хабе теперь вместо эмодзи отображаются иконки/логотипы сайтов. Ссылка на главную страницу: <a href="https://dontaz.com" target="_blank" rel="noopener">dontaz.com</a>',
+        categories: ["Сайты"]
+    },
+    {
+        date: "2026-12-15",
+        title: "Новый способ поддержать меня",
+        description: 'Зарегистрировался на платформе «Donatty» для принятия финансовых пожертвований. Ссылка на страницу для донатов: <a href="https://donatty.com/dontaz" target="_blank" rel="noopener">donatty.com/dontaz</a>',
+        categories: ["Сайты"]
+    },
+    {
         date: "2026-12-15",
         title: "Новая страница на сайте: /mods",
         description: 'Новая страница на сайте со списком всех моих модов. Ссылка на страницу: <a href="https://dontaz.com/mods" target="_blank" rel="noopener">dontaz.com/mods</a>',
@@ -68,7 +86,7 @@ const NEWS = [
     {
         date: "2026-12-02",
         title: "Улучшение сайта «База знаний»",
-        description: 'Улучшена кнопка «убрать из избранного»: на смартфонах она теперь видна всегда и увеличен размер; Изменён дизайн кнопки. Индикатор избранного уменьшен и перенесён в левый-верхний угол. Изменена иконка сайта. <a href="https://dontaz.com/knowledge-base" target="_blank" rel="noopener">dontaz.com/knowledge-base</a> / <a href="https://dontaz.github.io/knowledge-base" target="_blank" rel="noopener">dontaz.github.io/knowledge-base</a>',
+        description: 'Улучшена кнопка «убрать из избранного»: на смартфонах она теперь видна всегда и увеличена в размерах; Изменён дизайн кнопки. Индикатор избранного уменьшен и перенесён в левый-верхний угол. Изменена иконка сайта. <a href="https://dontaz.com/knowledge-base" target="_blank" rel="noopener">dontaz.com/knowledge-base</a> / <a href="https://dontaz.github.io/knowledge-base" target="_blank" rel="noopener">dontaz.github.io/knowledge-base</a>',
         categories: ["Сайты", "Инструменты"]
     },
     {
