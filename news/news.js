@@ -30,6 +30,18 @@ const NEWS = [
         categories: ["Планы", "Моды"]
     },
     {
+        date: "2026-12-20",
+        title: "Обновление Userscript — «SteamDB & PCGamingWiki for Steam» (Версия 1.8)",
+        description: 'Описание скрипта теперь на английском. Изменены ссылки на обновление скрипта. <a href="https://github.com/Dontaz/dontaz-user_scripts#steamdb--pcgamingwiki--howlongtobeat-for-steam" target="_blank" rel="noopener">Страница на GitHub</a>',
+        categories: ["Инструменты", "Userscript"]
+    },
+    {
+        date: "2026-12-19",
+        title: "Обновление Userscript — «SteamDB & PCGamingWiki for Steam» (Версия 1.7)",
+        description: 'Исправление отображения рейтинга по формуле SteamDB в связи обновлением кода страниц Steam. <a href="https://github.com/Dontaz/dontaz-user_scripts#steamdb--pcgamingwiki--howlongtobeat-for-steam" target="_blank" rel="noopener">Страница на GitHub</a>',
+        categories: ["Инструменты", "Userscript"]
+    },
+    {
         date: "2026-12-18",
         title: "Фикс для сайта «Тест декодера видео (Video Support Test)»",
         description: 'Исправлен тест на многих смартфонах. Сайт: <a href="https://dontaz.com/video-support" target="_blank" rel="noopener">dontaz.com/video-support</a>',
@@ -260,7 +272,7 @@ const NEWS = [
     {
         date: "2026-05-26",
         title: "Обновление Userscript — «SteamDB & PCGamingWiki for Steam» (Версия 1.6)",
-        description: 'Добавлена новая возможность — HowLongToBeat. Скрипт переименован в «SteamDB & PCGamingWiki & HowLongToBeat for Steam». Фикс отсутствия названия и скриншотов region locked игры. <a href="https://github.com/Dontaz/dontaz-user_scripts#steamdb--pcgamingwiki--howlongtobeat-for-steam" target="_blank" rel="noopener">github.com</a>',
+        description: 'Добавлена новая возможность — HowLongToBeat. Скрипт переименован в «SteamDB & PCGamingWiki & HowLongToBeat for Steam». Фикс отсутствия названия и скриншотов region locked игры. <a href="https://github.com/Dontaz/dontaz-user_scripts#steamdb--pcgamingwiki--howlongtobeat-for-steam" target="_blank" rel="noopener">Страница на GitHub</a>',
         categories: ["Инструменты", "Userscript"]
     },
     {
@@ -276,7 +288,7 @@ const NEWS = [
     {
         date: "2026-03-06",
         title: "Обновление Userscript — «SteamDB & PCGamingWiki for Steam» (Версия 1.4)",
-        description: '<a href="https://github.com/Dontaz/dontaz-user_scripts#steamdb--pcgamingwiki--howlongtobeat-for-steam" target="_blank" rel="noopener">github.com</a>',
+        description: '<a href="https://github.com/Dontaz/dontaz-user_scripts#steamdb--pcgamingwiki--howlongtobeat-for-steam" target="_blank" rel="noopener">Страница на GitHub</a>',
         categories: ["Инструменты", "Userscript"]
     },
     {
@@ -318,13 +330,13 @@ const NEWS = [
     {
         date: "2025-12-20",
         title: "Новый Userscript — «SteamDB & PCGamingWiki for Steam»",
-        description: '<a href="https://github.com/Dontaz/dontaz-user_scripts#steamdb--pcgamingwiki--howlongtobeat-for-steam" target="_blank" rel="noopener">github.com</a>',
+        description: '<a href="https://github.com/Dontaz/dontaz-user_scripts#steamdb--pcgamingwiki--howlongtobeat-for-steam" target="_blank" rel="noopener">Страница на GitHub</a>',
         categories: ["Инструменты", "Userscript"]
     },
     {
         date: "2025-12-13",
         title: "Новый Userscript — «Kinopoisk & IMDb Search + Cross-Site Links»",
-        description: '<a href="https://github.com/Dontaz/dontaz-user_scripts#kinopoisk--imdb-search--cross-site-links" target="_blank" rel="noopener">github.com</a>',
+        description: '<a href="https://github.com/Dontaz/dontaz-user_scripts#kinopoisk--imdb-search--cross-site-links" target="_blank" rel="noopener">Страница на GitHub</a>',
         categories: ["Инструменты", "Userscript"]
     },
     {
@@ -469,7 +481,7 @@ const NEWS = [
     {
         date: "2024-11-13",
         title: "Запуск сайта «База знаний» (Knowledge Base)",
-        description: 'Первая Версия базы знаний по ссылке <a href="https://dontaz.github.io/" target="_blank" rel="noopener">dontaz.github.io</a>',
+        description: 'В свет вышла первая версия базы знаний. Ссылка была <a href="https://dontaz.github.io/" target="_blank" rel="noopener">dontaz.github.io</a>, теперь служит зеркалом основного сайта. Новые ссылки: <a href="https://dontaz.github.io/knowledge-base" target="_blank" rel="noopener">dontaz.github.io/knowledge-base</a> и <a href="https://dontaz.com/knowledge-base" target="_blank" rel="noopener">dontaz.com/knowledge-base</a>',
         categories: ["Сайты", "Инструменты"],
     }
 ];
