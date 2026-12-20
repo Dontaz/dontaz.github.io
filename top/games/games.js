@@ -229,6 +229,7 @@ window.TOP_LIST = {
     C: {
       label: "Decent",
       items: [
+        { title: "Potato Please", year: 2026, author: "Golden Horn Studios", steam: 5266240, note: "" },
         { title: "Atomic Heart", year: 2023, author: "Mundfish", steam: 668580, links: { wiki: "https://en.wikipedia.org/wiki/Atomic_Heart" }, note: "" },
         { title: "Bad Mojo Redux", year: 2014, author: "Pulse Entertainment", steam: 255960, note: "" },
         { title: "Beholder", year: 2016, author: "Alawar Stargaze (Warm Lamp Games)", steam: 475550, note: "" },
