@@ -681,7 +681,9 @@
 
 		.footer-links {
 			display: flex;
-			gap: 25px;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 10px 25px;
 		}
 
 		.footer-links a {
@@ -691,6 +693,7 @@
 			transition: color 0.3s ease, text-shadow 0.3s ease;
 			position: relative;
 			padding: 5px 0;
+			white-space: nowrap;
 		}
 
 		.footer-links a:hover {
