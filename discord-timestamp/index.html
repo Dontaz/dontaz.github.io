@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e2e">
+<title>DONTAZ/discord-timestamp</title>
+<meta name="description" content="Free Discord timestamp generator that runs entirely in your browser. Pick a date and time in any timezone, choose a style (t, T, d, D, f, F, R) and copy the timestamp markup or Unix time.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dontaz.com/discord-timestamp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DONTAZ">
+<meta property="og:title" content="discord-timestamp — DONTAZ">
+<meta property="og:description" content="Generate Discord timestamp markup for any date, timezone and display style. Everything is computed locally in your browser.">
+<meta property="og:url" content="https://dontaz.com/discord-timestamp">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="discord-timestamp — DONTAZ">
+<meta name="twitter:description" content="Generate Discord timestamp markup for any date, timezone and display style. Everything is computed locally in your browser.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"discord-timestamp","url":"https://dontaz.com/discord-timestamp","description":"Free Discord timestamp generator that runs entirely in your browser. Pick a date and time in any timezone, choose a style and copy the markup.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"DONTAZ","url":"https://dontaz.com"}}
+</script>
+<style>
+@font-face {
+    font-family: 'Montserrat';
+    src: url('/fonts/Montserrat-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('/fonts/JetBrainsMono-Variable.woff2') format('woff2');
+    font-weight: 100 800;
+    font-display: swap;
+}
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --base:#1e1e2e;--mantle:#181825;--crust:#11111b;
+  --surface0:#313244;--surface1:#45475a;--surface2:#585b70;
+  --overlay0:#6c7086;--overlay1:#7f849c;--overlay2:#9399b2;
+  --subtext0:#a6adc8;--subtext1:#bac2de;--text:#cdd6f4;
+  --lavender:#b4befe;--blue:#89b4fa;--sapphire:#74c7ec;--sky:#89dceb;
+  --teal:#94e2d5;--green:#a6e3a1;--yellow:#f9e2af;--peach:#fab387;
+  --maroon:#eba0ac;--red:#f38ba8;--mauve:#cba6f7;--pink:#f5c2e7;
+  --rosewater:#f5e0dc;--flamingo:#f2cdcd;
+  --accent:#89b4fa;
+  --font-ui:'Montserrat',-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --maxw:1160px;
+  --radius:18px;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  font-family:var(--font-ui);
+  font-size:15px;
+  line-height:1.55;
+  color:var(--text);
+  background-color:var(--base);
+  background-image:
+    radial-gradient(1200px 620px at 10% -14%,rgba(203,166,247,.17),transparent 62%),
+    radial-gradient(900px 520px at 104% -6%,rgba(137,180,250,.13),transparent 58%),
+    radial-gradient(820px 520px at 50% 118%,rgba(148,226,213,.07),transparent 60%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  flex-direction:column;
+}
+::selection{background:rgba(203,166,247,.35);color:var(--rosewater)}
+a{color:var(--blue)}
+a:hover{color:var(--lavender)}
+button,input{font-family:inherit}
+:focus-visible{outline:2px solid var(--mauve);outline-offset:2px}
+
+.page{
+  width:100%;
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:22px 24px 0;
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+}
+
+.page-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:20px;
+}
+.tool-title{
+  margin:0;
+  font-family:var(--font-mono);
+  font-size:24px;
+  font-weight:600;
+  letter-spacing:.14em;
+  line-height:1.25;
+  text-transform:uppercase;
+}
+.title-link{color:inherit;text-decoration:none;transition:color .15s}
+.title-link:hover{color:var(--accent)}
+.title-slash{color:var(--overlay0)}
+.title-tool{color:var(--text)}
+.title-dot{color:var(--accent)}
+
+.tz-wrap{position:relative;flex:none}
+.tz-trigger{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:2px 0;
+  background:none;
+  border:0;
+  cursor:pointer;
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:.02em;
+  color:var(--overlay2);
+  transition:color .15s;
+}
+.tz-trigger:hover{color:var(--text)}
+.tz-trigger svg{flex:none;opacity:.8}
+.tz-name{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tz-caret{font-size:8px;color:var(--overlay0);transform:translateY(-1px)}
+.tz-panel{
+  position:absolute;
+  top:calc(100% + 14px);
+  right:0;
+  z-index:60;
+  width:min(380px,calc(100vw - 28px));
+  background:var(--mantle);
+  border:2px solid var(--surface1);
+  border-radius:16px;
+  padding:12px;
+  box-shadow:0 28px 70px -28px rgba(0,0,0,.9);
+}
+.tz-panel[hidden]{display:none}
+.tz-search{
+  width:100%;
+  padding:10px 12px;
+  margin-bottom:10px;
+  background:var(--surface0);
+  border:2px solid var(--surface1);
+  border-radius:10px;
+  color:var(--text);
+  font-size:14px;
+}
+.tz-search::placeholder{color:var(--overlay1)}
+.tz-search:focus{outline:none;border-color:var(--mauve)}
+.tz-list{position:relative;max-height:330px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;overscroll-behavior:contain}
+.tz-list::-webkit-scrollbar{width:8px}
+.tz-list::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:99px}
+.zone-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  padding:9px 10px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:var(--subtext1);
+  font-size:13.5px;
+  text-align:left;
+  cursor:pointer;
+  transition:background .12s,color .12s;
+}
+.zone-row:hover{background:var(--surface0);color:var(--text)}
+.zone-row[aria-selected="true"]{background:rgba(203,166,247,.15);color:var(--lavender)}
+.zone-row[hidden]{display:none}
+.zone-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zone-off{flex:none;font-size:11.5px;color:var(--overlay1);font-variant-numeric:tabular-nums}
+.zone-empty{padding:16px 10px;color:var(--overlay1);font-size:13px;text-align:center}
+.zone-empty[hidden]{display:none}
+.sheet-backdrop{display:none}
+
+.lede{margin:0 0 14px;max-width:72ch;color:var(--subtext0);font-size:15px}
+.clock-line{
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  align-self:flex-start;
+  padding:6px 14px;
+  border:2px solid var(--surface0);
+  border-radius:999px;
+  background:rgba(49,50,68,.32);
+  font-size:12.5px;
+  color:var(--overlay1);
+}
+.clock-line strong{color:var(--subtext1);font-weight:600}
+.clock-off{font-family:var(--font-mono);font-size:11.5px;color:var(--overlay1)}
+.clock-sep{color:var(--surface2)}
+.clock-now{font-family:var(--font-mono);font-size:13px;color:var(--text);font-variant-numeric:tabular-nums}
+
+.workspace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:20px;align-items:start;margin-top:26px}
+.panel{
+  background:linear-gradient(180deg,rgba(24,24,37,.93),rgba(24,24,37,.78));
+  border:2px solid var(--surface0);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:0 22px 60px -40px rgba(0,0,0,.95);
+}
+.panel h2{
+  margin:0 0 16px;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--overlay1);
+}
+.field{margin-bottom:18px}
+.field-last{margin-bottom:0}
+.label,.field>label{
+  display:block;
+  margin-bottom:7px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--subtext0);
+}
+
+.order-row{display:flex;align-items:center;gap:10px}
+.order-row .seg{flex:1;min-width:0}
+.seg-order button{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1px;
+  padding:6px 8px;
+  line-height:1.15;
+}
+.seg-sub{font-size:10px;font-weight:500;opacity:.66;letter-spacing:.01em}
+.help-wrap{position:relative;flex:none}
+.help-btn{
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border-radius:50%;
+  border:2px solid var(--surface1);
+  background:rgba(49,50,68,.55);
+  color:var(--subtext0);
+  font-family:var(--font-mono);
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.15s;
+}
+.help-btn:hover{border-color:var(--mauve);color:var(--text)}
+.help-btn[aria-expanded="true"]{border-color:var(--mauve);color:var(--lavender);background:rgba(203,166,247,.14)}
+.help-pop{
+  position:absolute;
+  top:calc(100% + 10px);
+  right:0;
+  z-index:60;
+  width:244px;
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  background:var(--mantle);
+  border:2px solid var(--surface1);
+  border-radius:14px;
+  box-shadow:0 24px 60px -28px rgba(0,0,0,.9);
+  font-size:12.5px;
+  color:var(--subtext1);
+}
+.help-pop[hidden]{display:none}
+.help-pop p{margin:0}
+.help-pop b{font-family:var(--font-mono);color:var(--lavender);margin-right:4px}
+.help-note{padding-top:7px;border-top:2px solid var(--surface0);color:var(--overlay1);font-size:11.5px}
+
+.date-box{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:4px 4px 4px 14px;
+  background:var(--surface0);
+  border:2px solid var(--surface1);
+  border-radius:12px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.date-box:hover{border-color:var(--overlay0)}
+.date-box:focus-within{border-color:var(--mauve);box-shadow:0 0 0 3px rgba(203,166,247,.14)}
+.date-box input{
+  flex:1;
+  min-width:0;
+  padding:9px 0;
+  border:0;
+  background:transparent;
+  color:var(--text);
+  font-family:var(--font-mono);
+  font-size:17px;
+  font-weight:600;
+  letter-spacing:.04em;
+  outline:none;
+}
+.date-box input::placeholder{color:var(--overlay0);font-weight:500}
+.date-box.is-invalid{border-color:rgba(243,139,168,.7)}
+.date-box.is-invalid input{color:var(--red)}
+.box-btn{
+  flex:none;
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  border:2px solid var(--surface1);
+  border-radius:9px;
+  background:rgba(17,17,27,.45);
+  color:var(--subtext1);
+  cursor:pointer;
+  transition:.15s;
+}
+.box-btn:hover{border-color:var(--mauve);color:var(--lavender)}
+.native-date{position:fixed;top:0;left:0;width:2px;height:2px;opacity:0;pointer-events:none;border:0;padding:0}
+
+.time-row{display:flex;align-items:stretch;gap:10px}
+.time-box{
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 12px;
+  background:var(--surface0);
+  border:2px solid var(--surface1);
+  border-radius:12px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.time-box:hover{border-color:var(--overlay0)}
+.time-box:focus-within{border-color:var(--mauve);box-shadow:0 0 0 3px rgba(203,166,247,.14)}
+.box-ico{flex:none;display:grid;place-items:center;color:var(--overlay1)}
+.time-fields{flex:1;display:flex;align-items:center;justify-content:center;gap:2px;min-width:0}
+.time-fields input{
+  width:2.4ch;
+  padding:4px 2px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  text-align:center;
+  font-family:var(--font-mono);
+  font-size:21px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  color:var(--text);
+  outline:none;
+  transition:background .12s,color .12s;
+}
+.time-fields input:hover{background:rgba(203,166,247,.09)}
+.time-fields input:focus{background:rgba(203,166,247,.2);color:var(--lavender)}
+.colon{flex:none;color:var(--overlay0);font-family:var(--font-mono);font-size:20px;font-weight:600;user-select:none;transform:translateY(-1px)}
+.ampm{
+  flex:none;
+  margin-left:4px;
+  padding:5px 11px;
+  border-radius:9px;
+  border:2px solid var(--lavender);
+  background:rgba(180,190,254,.2);
+  color:var(--rosewater);
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.06em;
+  cursor:pointer;
+  transition:.15s;
+}
+.ampm:hover{border-color:var(--mauve);background:rgba(203,166,247,.32);color:#ffffff}
+.ampm[hidden]{display:none}
+.now-btn{
+  flex:none;
+  width:52px;
+  display:grid;
+  place-items:center;
+  border:2px solid var(--surface1);
+  border-radius:12px;
+  background:rgba(49,50,68,.55);
+  color:var(--subtext1);
+  cursor:pointer;
+  transition:.15s;
+}
+.now-btn:hover{border-color:var(--lavender);color:var(--text)}
+.now-btn:active{transform:translateY(1px)}
+
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:var(--surface0);border:2px solid var(--surface1)}
+.seg button{
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  border-radius:999px;
+  padding:7px 15px;
+  color:var(--subtext0);
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.02em;
+  transition:.15s;
+  white-space:nowrap;
+}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--mauve);color:var(--crust)}
+
+.styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.style-opt{
+  display:grid;
+  grid-template-columns:1fr auto;
+  grid-template-rows:auto auto;
+  gap:2px 10px;
+  padding:11px 13px;
+  border-radius:13px;
+  cursor:pointer;
+  text-align:left;
+  border:2px solid var(--surface1);
+  background:rgba(49,50,68,.5);
+  color:var(--text);
+  transition:.15s;
+}
+.style-opt:hover{border-color:var(--overlay0);background:rgba(49,50,68,.85)}
+.style-opt[aria-checked="true"]{border-color:var(--mauve);background:rgba(203,166,247,.11);box-shadow:inset 0 0 0 2px rgba(203,166,247,.28)}
+.style-name{font-size:13px;font-weight:650;grid-column:1}
+.style-sample{font-size:12px;color:var(--subtext0);font-variant-numeric:tabular-nums;grid-column:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.style-code{
+  grid-column:2;
+  grid-row:1 / span 2;
+  align-self:center;
+  justify-self:end;
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  color:var(--pink);
+  background:rgba(17,17,27,.65);
+  border:2px solid var(--surface0);
+  border-radius:7px;
+  padding:1px 8px;
+}
+
+.preview{position:sticky;top:20px}
+.message{
+  display:flex;
+  gap:12px;
+  padding:14px;
+  border-radius:15px;
+  background:rgba(49,50,68,.4);
+  border:2px solid var(--surface0);
+}
+.avatar{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  flex:none;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:15px;
+  color:var(--crust);
+  background:linear-gradient(145deg,var(--mauve),var(--blue));
+}
+.msg-main{min-width:0}
+.msg-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.msg-author{font-size:14px;font-weight:700;color:var(--text)}
+.msg-tag{font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--mauve);color:var(--crust);letter-spacing:.02em}
+.msg-time{font-size:11px;color:var(--overlay1)}
+.msg-body{margin:3px 0 0;font-size:14.5px;line-height:1.45;color:var(--subtext1);word-break:break-word}
+.msg-body time{color:var(--lavender);background:rgba(180,190,254,.12);border-radius:5px;padding:1px 4px}
+.msg-body time.is-relative{color:var(--peach);background:rgba(250,179,135,.12)}
+
+.output-row{margin-top:14px}
+.output{display:flex;gap:8px;align-items:stretch}
+.output code{
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  padding:13px 14px;
+  border-radius:12px;
+  overflow-x:auto;
+  white-space:nowrap;
+  font-family:var(--font-mono);
+  font-size:14.5px;
+  color:var(--green);
+  background:var(--crust);
+  border:2px solid var(--surface1);
+}
+.copy{
+  flex:none;
+  padding:0 18px;
+  border:0;
+  border-radius:12px;
+  cursor:pointer;
+  background:var(--mauve);
+  color:var(--crust);
+  font-size:13.5px;
+  font-weight:700;
+  transition:.15s;
+  white-space:nowrap;
+}
+.copy:hover{background:var(--lavender)}
+.copy:disabled{opacity:.4;cursor:not-allowed}
+.copy.done{background:var(--green)}
+.hint{margin:9px 0 0;font-size:12.5px;color:var(--overlay1)}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 0;padding-top:16px;border-top:2px solid var(--surface0)}
+.meta dt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--overlay1);margin-bottom:4px}
+.meta dd{margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--subtext1);overflow:hidden;text-overflow:ellipsis}
+
+.mobile-bar{display:none}
+
+.page-foot{
+  margin-top:44px;
+  padding:18px 0 28px;
+  border-top:2px solid var(--surface0);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 28px;
+}
+.foot-brand{
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--text);
+  text-decoration:none;
+  transition:color .15s;
+}
+.foot-brand:hover{color:var(--mauve)}
+.foot-sep{color:var(--accent)}
+.foot-cat{font-family:var(--font-ui);letter-spacing:0;text-transform:none;color:var(--subtext0);font-weight:500}
+.foot-credits{margin:0;font-size:11.5px;line-height:1.5;color:var(--overlay1);text-align:right}
+.foot-credits a{color:var(--subtext0);text-decoration:underline;text-decoration-color:var(--surface2);text-underline-offset:3px}
+.foot-credits a:hover{color:var(--lavender);text-decoration-color:var(--lavender)}
+.foot-dot{color:var(--surface2);margin:0 6px}
+.fineprint{flex:1 1 100%;margin:0;font-size:11px;line-height:1.5;color:var(--overlay0)}
+
+@media (max-width:900px){
+  .page{padding:16px 16px 0}
+  .page-head{margin-bottom:16px}
+  .panel{padding:18px;border-radius:16px}
+  .workspace{grid-template-columns:1fr;gap:16px;margin-top:20px}
+  .preview{position:static}
+  .preview .output{display:none}
+  .preview .hint{display:none}
+  .seg{display:flex;width:100%}
+  .seg button{flex:1;padding:7px 8px}
+  .meta{grid-template-columns:1fr;gap:12px}
+  .mobile-bar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:45;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(17,17,27,.95);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-top:2px solid var(--surface1);
+  }
+  .mobile-bar code{
+    flex:1;
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--green);
+  }
+  body{padding-bottom:84px}
+  .page-foot{padding:18px 0 22px;flex-direction:column;align-items:flex-start;gap:10px}
+  .foot-credits{text-align:left}
+  .tz-panel{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    top:auto;
+    width:auto;
+    z-index:80;
+    max-height:86vh;
+    border-radius:20px 20px 0 0;
+    border-bottom:0;
+    padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+    box-shadow:0 -30px 70px -30px rgba(0,0,0,.95);
+  }
+  .tz-list{max-height:56vh}
+  .sheet-backdrop:not([hidden]){display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;backdrop-filter:blur(3px)}
+}
+@media (max-width:600px){
+  .page-head{flex-wrap:wrap;row-gap:6px}
+  .tool-title{flex:1 1 100%;font-size:15px;letter-spacing:.1em}
+  .tz-wrap{margin-left:auto}
+  .styles{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr}
+  .clock-line{width:100%;justify-content:center}
+  .now-btn{width:50px}
+  .seg-order button{padding:6px 4px}
+  .seg-main{font-size:11.5px;letter-spacing:0}
+  .seg-sub{font-size:9.5px}
+  .help-btn{width:28px;height:28px}
+}
+@media (max-width:380px){
+  .order-row{gap:7px}
+  .seg-order button{padding:6px 3px}
+  .seg-main{font-size:10.5px}
+  .seg-sub{font-size:9px;letter-spacing:0}
+  .time-box{padding:6px 9px;gap:6px}
+  .box-ico{display:none}
+  .time-fields input{font-size:19px;width:2.2ch}
+  .colon{font-size:18px}
+  .ampm{padding:4px 8px;font-size:11px}
+  .now-btn{width:46px}
+  .seg button{padding:7px 5px;font-size:11.5px}
+  .date-box{padding-left:11px}
+  .date-box input{font-size:15.5px}
+  .foot-brand{font-size:11px;gap:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="page-head">
+    <h1 class="tool-title"><a class="title-link" href="/index.html">DONTAZ</a><span class="title-slash">/</span><span class="title-tool">discord-timestamp</span><span class="title-dot">.</span></h1>
+    <div class="tz-wrap">
+      <button class="tz-trigger" id="tzButton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="tzPanel">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"></path></svg>
+        <span class="tz-name" id="tzName">UTC</span>
+        <span class="tz-caret" aria-hidden="true">▼</span>
+      </button>
+      <div class="tz-panel" id="tzPanel" hidden>
+        <input class="tz-search" id="tzSearch" type="search" placeholder="Search timezone…" aria-label="Search timezone" autocomplete="off" spellcheck="false">
+        <div class="tz-list" id="tzList" role="listbox" aria-label="Timezones"></div>
+        <div class="zone-empty" id="zoneEmpty" hidden>No matches</div>
+      </div>
+    </div>
+  </header>
+
+  <p class="lede">Pick a moment in your own timezone and copy the markup. Discord renders it locally for every reader, so everyone sees it in their own clock.</p>
+  <div class="clock-line">
+    <span>Now in <strong id="heroTz">UTC</strong> <span class="clock-off" id="heroOffset">UTC+00:00</span></span>
+    <span class="clock-sep" aria-hidden="true">·</span>
+    <span class="clock-now" id="heroClock">00:00:00</span>
+  </div>
+
+  <div class="workspace">
+    <section class="panel" aria-labelledby="momentTitle">
+      <h2 id="momentTitle">Moment</h2>
+
+      <div class="field">
+        <span class="label" id="dateOrderLabel">Date format</span>
+        <div class="order-row">
+          <div class="seg seg-order" role="group" aria-labelledby="dateOrderLabel" id="dateOrderSeg">
+            <button type="button" data-order="ymd" aria-pressed="true"><span class="seg-main">YYYYMMDD</span><span class="seg-sub">YYYY-MM-DD</span></button>
+            <button type="button" data-order="dmy" aria-pressed="false"><span class="seg-main">DDMMYYYY</span><span class="seg-sub">DD-MM-YYYY</span></button>
+            <button type="button" data-order="mdy" aria-pressed="false"><span class="seg-main">MMDDYYYY</span><span class="seg-sub">MM-DD-YYYY</span></button>
+          </div>
+          <div class="help-wrap">
+            <button type="button" class="help-btn" id="helpBtn" aria-expanded="false" aria-controls="helpPop" aria-label="What do Y, M and D mean?">?</button>
+            <div class="help-pop" id="helpPop" hidden>
+              <p><b>Y</b> year, four digits</p>
+              <p><b>M</b> month, two digits (01–12)</p>
+              <p><b>D</b> day, two digits (01–31)</p>
+              <p class="help-note">Changing the order only changes how you type. The chosen date stays the same.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="dateInput">Date</label>
+        <div class="date-box" id="dateBox">
+          <input id="dateInput" type="text" inputmode="numeric" maxlength="10" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD">
+          <button type="button" class="box-btn" id="pickerButton" aria-label="Open calendar" title="Open calendar">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.6"></rect><path d="M8 3v4M16 3v4M3.5 10h17"></path></svg>
+          </button>
+        </div>
+        <input class="native-date" id="nativeDate" type="date" tabindex="-1" aria-hidden="true" min="1970-01-01" max="2099-12-31">
+      </div>
+
+      <div class="field">
+        <span class="label" id="timeLabel">Time</span>
+        <div class="time-row">
+          <div class="time-box" id="timeBox" role="group" aria-labelledby="timeLabel">
+            <span class="box-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3.2 1.9"></path></svg>
+            </span>
+            <span class="time-fields">
+              <input id="hourInput" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Hour">
+              <span class="colon" aria-hidden="true">:</span>
+              <input id="minuteInput" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Minute">
+              <span class="colon" aria-hidden="true">:</span>
+              <input id="secondInput" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Second">
+            </span>
+            <button type="button" class="ampm" id="ampmBtn" aria-label="Switch AM or PM" hidden>AM</button>
+          </div>
+          <button type="button" class="now-btn" id="nowButton" aria-label="Set to current time" title="Set to now">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"></path><path d="M20 4v5h-5"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="fmtLabel">Time format</span>
+        <div class="seg" role="group" aria-labelledby="fmtLabel">
+          <button type="button" data-hour12="false" aria-pressed="true">24-hour</button>
+          <button type="button" data-hour12="true" aria-pressed="false">12-hour</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="styleLabel">Style</span>
+        <div class="styles" role="radiogroup" aria-labelledby="styleLabel" id="styleList"></div>
+      </div>
+
+      <div class="field field-last">
+        <span class="label" id="outLabel">Output</span>
+        <div class="seg" role="group" aria-labelledby="outLabel" id="outSeg">
+          <button type="button" data-out="markup" aria-pressed="true">Markup</button>
+          <button type="button" data-out="escaped" aria-pressed="false">Escaped</button>
+          <button type="button" data-out="unix" aria-pressed="false">Unix</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel preview" aria-labelledby="previewTitle">
+      <h2 id="previewTitle">Preview</h2>
+      <div class="message">
+        <div class="avatar" aria-hidden="true">D</div>
+        <div class="msg-main">
+          <div class="msg-head">
+            <span class="msg-author">DONTAZ</span>
+            <span class="msg-tag">BOT</span>
+            <span class="msg-time">Today at 12:00</span>
+          </div>
+          <p class="msg-body">The event starts <time id="msgTimestamp">—</time> — see you there.</p>
+        </div>
+      </div>
+
+      <div class="output-row">
+        <div class="output">
+          <code id="outputText" aria-live="polite">—</code>
+          <button type="button" class="copy" data-copy>Copy</button>
+        </div>
+        <p class="hint" id="outputHint">Paste the markup into a Discord message.</p>
+      </div>
+
+      <dl class="meta">
+        <div><dt>Unix</dt><dd id="metaUnix">—</dd></div>
+        <div><dt>Timezone</dt><dd id="metaTz">—</dd></div>
+        <div><dt>ISO 8601</dt><dd id="metaIso">—</dd></div>
+      </dl>
+    </aside>
+  </div>
+
+  <footer class="page-foot">
+    <a class="foot-brand" href="/index.html">DONTAZ/DISCORD-TIMESTAMP<span class="foot-sep" aria-hidden="true">•</span><span class="foot-cat">≽^•⩊•^≼</span><span class="foot-sep" aria-hidden="true">•</span>dontaz.com</a>
+    <p class="foot-credits">Catppuccin Mocha — <a href="https://github.com/catppuccin/catppuccin" target="_blank" rel="noopener noreferrer">MIT</a><span class="foot-dot">·</span>Montserrat — <a href="https://github.com/JulietaUla/Montserrat" target="_blank" rel="noopener noreferrer">OFL 1.1</a><span class="foot-dot">·</span>JetBrains Mono — <a href="https://github.com/JetBrains/JetBrainsMono" target="_blank" rel="noopener noreferrer">OFL 1.1</a><span class="foot-dot">·</span>no third-party JS</p>
+    <p class="fineprint">Unofficial tool. Not affiliated with, or endorsed by, Discord Inc. Everything runs in your browser.</p>
+  </footer>
+</div>
+
+<div class="mobile-bar" id="mobileBar">
+  <code id="mobileOutput">—</code>
+  <button type="button" class="copy" data-copy>Copy</button>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var pad = function(n){ return String(n).padStart(2, "0"); };
+  var clamp = function(n, a, b){ return Math.min(b, Math.max(a, n)); };
+
+  var FALLBACK_ZONES = ["UTC","Europe/London","Europe/Berlin","Europe/Paris","Europe/Moscow","Europe/Istanbul","Asia/Dubai","Asia/Kolkata","Asia/Shanghai","Asia/Tokyo","Asia/Seoul","Asia/Singapore","Australia/Sydney","Pacific/Auckland","America/New_York","America/Chicago","America/Denver","America/Los_Angeles","America/Sao_Paulo","America/Mexico_City","Africa/Cairo","Africa/Johannesburg"];
+
+  function load(key, fallback){
+    try {
+      var raw = localStorage.getItem("dt." + key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch(e){ return fallback; }
+  }
+  function save(key, value){
+    try { localStorage.setItem("dt." + key, JSON.stringify(value)); } catch(e){}
+  }
+  function tzValid(tz){
+    try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return true; } catch(e){ return false; }
+  }
+
+  var detected = "UTC";
+  try { detected = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch(e){}
+
+  var ORDERS = ["ymd", "dmy", "mdy"];
+
+  var state = {
+    tz: load("tz", detected),
+    hour12: !!load("hour12", false),
+    style: load("style", "R"),
+    out: load("out", "markup"),
+    order: load("order", "ymd")
+  };
+  if (!tzValid(state.tz)) state.tz = detected;
+  if (ORDERS.indexOf(state.order) === -1) state.order = "ymd";
+
+  var time = { h: 0, m: 0, s: 0 };
+  var lastOut = null;
+
+  function partsInZone(ms, tz){
+    var dtf = new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit"
+    });
+    var out = {};
+    dtf.formatToParts(new Date(ms)).forEach(function(p){
+      if (p.type !== "literal") out[p.type] = p.value;
+    });
+    return { y: +out.year, mo: +out.month, d: +out.day, h: (+out.hour) % 24, mi: +out.minute, s: +out.second };
+  }
+
+  function offsetMinutes(ms, tz){
+    var p = partsInZone(ms, tz);
+    var asUtc = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s);
+    var base = ms - (ms % 1000);
+    return Math.round((asUtc - base) / 60000);
+  }
+
+  function offsetLabel(tz){
+    try {
+      var mins = offsetMinutes(Date.now(), tz);
+      var sign = mins < 0 ? "-" : "+";
+      var abs = Math.abs(mins);
+      return "UTC" + sign + pad(Math.floor(abs / 60)) + ":" + pad(abs % 60);
+    } catch(e){ return "UTC"; }
+  }
+
+  function wallToUnix(y, mo, d, h, mi, s, tz){
+    var guess = Date.UTC(y, mo - 1, d, h, mi, s);
+    var ts = guess;
+    for (var i = 0; i < 4; i++){
+      var off = offsetMinutes(ts, tz) * 60000;
+      var next = guess - off;
+      if (next === ts) break;
+      ts = next;
+    }
+    return Math.floor(ts / 1000);
+  }
+
+  function fmt(unix, opts){
+    var o = Object.assign({ timeZone: state.tz, hourCycle: state.hour12 ? "h12" : "h23" }, opts);
+    return new Intl.DateTimeFormat("en-US", o).format(new Date(unix * 1000));
+  }
+  function fmtTime(unix, withSeconds){
+    var o = { hour: state.hour12 ? "numeric" : "2-digit", minute: "2-digit" };
+    if (withSeconds) o.second = "2-digit";
+    return fmt(unix, o);
+  }
+  function fmtDate(unix, kind){
+    if (kind === "short") return fmt(unix, { year: "numeric", month: "2-digit", day: "2-digit" });
+    if (kind === "full") return fmt(unix, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    return fmt(unix, { year: "numeric", month: "long", day: "numeric" });
+  }
+
+  function relative(unix){
+    var diff = unix - Math.floor(Date.now() / 1000);
+    var abs = Math.abs(diff);
+    if (abs < 60) return diff >= 0 ? "in a few seconds" : "a few seconds ago";
+    var n, unit;
+    if (abs < 3600){ n = Math.floor(abs / 60); unit = "minute"; }
+    else if (abs < 86400){ n = Math.floor(abs / 3600); unit = "hour"; }
+    else if (abs < 2592000){ n = Math.floor(abs / 86400); unit = "day"; }
+    else if (abs < 31536000){ n = Math.floor(abs / 2592000); unit = "month"; }
+    else { n = Math.floor(abs / 31536000); unit = "year"; }
+    var word = n === 1 ? "a" : String(n);
+    var plural = n === 1 ? "" : "s";
+    return diff > 0 ? "in " + word + " " + unit + plural : word + " " + unit + plural + " ago";
+  }
+
+  var STYLES = [
+    { key: "t", name: "Short time", render: function(u){ return fmtTime(u, false); } },
+    { key: "T", name: "Long time", render: function(u){ return fmtTime(u, true); } },
+    { key: "d", name: "Short date", render: function(u){ return fmtDate(u, "short"); } },
+    { key: "D", name: "Long date", render: function(u){ return fmtDate(u, "long"); } },
+    { key: "f", name: "Short date, time", render: function(u){ return fmtDate(u, "long") + " at " + fmtTime(u, false); } },
+    { key: "F", name: "Full date, time", render: function(u){ return fmtDate(u, "full") + " at " + fmtTime(u, false); } },
+    { key: "R", name: "Relative", render: function(u){ return relative(u); } }
+  ];
+  function findStyle(key){
+    for (var i = 0; i < STYLES.length; i++) if (STYLES[i].key === key) return STYLES[i];
+    return STYLES[6];
+  }
+  if (!STYLES.some(function(s){ return s.key === state.style; })) state.style = "R";
+
+  var dateInput = $("dateInput");
+  var dateBox = $("dateBox");
+  var nativeDate = $("nativeDate");
+  var pickerButton = $("pickerButton");
+  var hourInput = $("hourInput");
+  var minuteInput = $("minuteInput");
+  var secondInput = $("secondInput");
+  var ampmBtn = $("ampmBtn");
+  var timeBox = $("timeBox");
+  var tzNameEl = $("tzName");
+  var heroTz = $("heroTz");
+  var heroOffset = $("heroOffset");
+  var heroClock = $("heroClock");
+  var outputText = $("outputText");
+  var mobileOutput = $("mobileOutput");
+  var msgTimestamp = $("msgTimestamp");
+  var outputHint = $("outputHint");
+  var metaUnix = $("metaUnix");
+  var metaTz = $("metaTz");
+  var metaIso = $("metaIso");
+  var tzButton = $("tzButton");
+  var tzPanel = $("tzPanel");
+  var tzSearch = $("tzSearch");
+  var tzList = $("tzList");
+  var zoneEmpty = $("zoneEmpty");
+  var sheetBackdrop = $("sheetBackdrop");
+  var styleList = $("styleList");
+  var helpBtn = $("helpBtn");
+  var helpPop = $("helpPop");
+  var copyButtons = Array.prototype.slice.call(document.querySelectorAll("[data-copy]"));
+
+  function daysInMonth(y, mo){
+    return new Date(Date.UTC(y, mo, 0)).getUTCDate();
+  }
+  function validDate(y, mo, d){
+    if (mo < 1 || mo > 12) return false;
+    if (d < 1 || d > daysInMonth(y, mo)) return false;
+    return y >= 1970 && y <= 2099;
+  }
+  function dateDigits(p){
+    if (state.order === "dmy") return pad(p.d) + pad(p.mo) + String(p.y);
+    if (state.order === "mdy") return pad(p.mo) + pad(p.d) + String(p.y);
+    return String(p.y) + pad(p.mo) + pad(p.d);
+  }
+  function formatDate(p){
+    var s = dateDigits(p);
+    if (state.order === "ymd") return s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8);
+    return s.slice(0, 2) + "-" + s.slice(2, 4) + "-" + s.slice(4, 8);
+  }
+  function maskDate(digits){
+    if (state.order === "ymd"){
+      if (digits.length <= 4) return digits;
+      if (digits.length <= 6) return digits.slice(0, 4) + "-" + digits.slice(4);
+      return digits.slice(0, 4) + "-" + digits.slice(4, 6) + "-" + digits.slice(6, 8);
+    }
+    if (digits.length <= 2) return digits;
+    if (digits.length <= 4) return digits.slice(0, 2) + "-" + digits.slice(2);
+    return digits.slice(0, 2) + "-" + digits.slice(2, 4) + "-" + digits.slice(4, 8);
+  }
+  function parseDate(){
+    var digits = dateInput.value.replace(/\D/g, "");
+    if (digits.length !== 8) return null;
+    var y, mo, d;
+    if (state.order === "dmy"){ d = +digits.slice(0, 2); mo = +digits.slice(2, 4); y = +digits.slice(4, 8); }
+    else if (state.order === "mdy"){ mo = +digits.slice(0, 2); d = +digits.slice(2, 4); y = +digits.slice(4, 8); }
+    else { y = +digits.slice(0, 4); mo = +digits.slice(4, 6); d = +digits.slice(6, 8); }
+    if (!validDate(y, mo, d)) return null;
+    return { y: y, mo: mo, d: d };
+  }
+  function orderPlaceholder(){
+    if (state.order === "dmy") return "DD-MM-YYYY";
+    if (state.order === "mdy") return "MM-DD-YYYY";
+    return "YYYY-MM-DD";
+  }
+
+  function syncTimeInputs(){
+    var displayHour = state.hour12 ? (time.h % 12 === 0 ? 12 : time.h % 12) : time.h;
+    hourInput.value = pad(displayHour);
+    minuteInput.value = pad(time.m);
+    secondInput.value = pad(time.s);
+    ampmBtn.hidden = !state.hour12;
+    ampmBtn.textContent = time.h >= 12 ? "PM" : "AM";
+  }
+
+  function commitTime(){
+    var h = parseInt(hourInput.value, 10);
+    var m = parseInt(minuteInput.value, 10);
+    var s = parseInt(secondInput.value, 10);
+    if (isNaN(h)) h = 0;
+    if (isNaN(m)) m = 0;
+    if (isNaN(s)) s = 0;
+    if (state.hour12){
+      var isPm = ampmBtn.textContent === "PM";
+      h = h % 12;
+      if (h < 0) h += 12;
+      h = h + (isPm ? 12 : 0);
+    }
+    time.h = clamp(h, 0, 23);
+    time.m = clamp(m, 0, 59);
+    time.s = clamp(s, 0, 59);
+    syncTimeInputs();
+    render();
+  }
+
+  function softCommit(){
+    var h = parseInt(hourInput.value, 10);
+    var m = parseInt(minuteInput.value, 10);
+    var s = parseInt(secondInput.value, 10);
+    if (isNaN(h) || isNaN(m) || isNaN(s)) return;
+    if (state.hour12){
+      var isPm = ampmBtn.textContent === "PM";
+      h = (h % 12) + (isPm ? 12 : 0);
+    }
+    if (h < 0 || h > 23 || m < 0 || m > 59 || s < 0 || s > 59) return;
+    time.h = h;
+    time.m = m;
+    time.s = s;
+    render();
+  }
+
+  function stepSegment(inp, dir){
+    var v = parseInt(inp.value, 10);
+    if (isNaN(v)) v = 0;
+    if (inp === hourInput){
+      if (state.hour12){
+        var base = v % 12;
+        var next = ((base - 1 + dir + 12) % 12) + 1;
+        time.h = (next % 12) + (ampmBtn.textContent === "PM" ? 12 : 0);
+      } else {
+        time.h = (v + dir + 24) % 24;
+      }
+    } else if (inp === minuteInput){
+      time.m = (v + dir + 60) % 60;
+    } else {
+      time.s = (v + dir + 60) % 60;
+    }
+    syncTimeInputs();
+    inp.select();
+    render();
+  }
+
+  function nextField(inp){
+    if (inp === hourInput){ minuteInput.focus(); minuteInput.select(); }
+    else if (inp === minuteInput){ secondInput.focus(); secondInput.select(); }
+    else { inp.select(); }
+  }
+
+  function handleTyping(inp){
+    softCommit();
+    var v = inp.value;
+    if (!/^\d+$/.test(v)) return;
+    if (v.length >= 2){ nextField(inp); return; }
+    var d = parseInt(v, 10);
+    if (inp === hourInput){
+      var lim = state.hour12 ? 1 : 2;
+      if (d > lim){ inp.value = "0" + v; softCommit(); nextField(inp); }
+    } else if (d > 5){
+      inp.value = "0" + v;
+      softCommit();
+      nextField(inp);
+    }
+  }
+
+  function currentUnix(){
+    var p = parseDate();
+    if (!p) return null;
+    return wallToUnix(p.y, p.mo, p.d, time.h, time.m, time.s, state.tz);
+  }
+
+  function buildOutput(unix){
+    if (state.out === "unix") return String(unix);
+    if (state.out === "escaped") return "\\<t:" + unix + ":" + state.style + "\\>";
+    return "<t:" + unix + ":" + state.style + ">";
+  }
+
+  function isoInZone(unix){
+    var p = partsInZone(unix * 1000, state.tz);
+    var off = offsetMinutes(unix * 1000, state.tz);
+    var sign = off < 0 ? "-" : "+";
+    var abs = Math.abs(off);
+    return p.y + "-" + pad(p.mo) + "-" + pad(p.d) + "T" + pad(p.h) + ":" + pad(p.mi) + ":" + pad(p.s) + sign + pad(Math.floor(abs / 60)) + ":" + pad(abs % 60);
+  }
+
+  function resetCopy(){
+    copyButtons.forEach(function(b){
+      b.classList.remove("done");
+      b.textContent = "Copy";
+    });
+  }
+
+  function render(){
+    var unix = currentUnix();
+    var valid = unix !== null && isFinite(unix) && unix >= 0;
+    var digits = dateInput.value.replace(/\D/g, "");
+    dateBox.classList.toggle("is-invalid", digits.length === 8 && !parseDate());
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-sample]"), function(el){
+      el.textContent = valid ? findStyle(el.dataset.sample).render(unix) : "—";
+    });
+
+    Array.prototype.forEach.call(styleList.children, function(btn){
+      btn.setAttribute("aria-checked", btn.dataset.style === state.style ? "true" : "false");
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-hour12]"), function(btn){
+      btn.setAttribute("aria-pressed", String((btn.dataset.hour12 === "true") === !!state.hour12));
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-out]"), function(btn){
+      btn.setAttribute("aria-pressed", String(btn.dataset.out === state.out));
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-order]"), function(btn){
+      btn.setAttribute("aria-pressed", String(btn.dataset.order === state.order));
+    });
+
+    var out = valid ? buildOutput(unix) : "";
+    outputText.textContent = out || "—";
+    mobileOutput.textContent = out || "—";
+    copyButtons.forEach(function(b){ b.disabled = !valid; });
+
+    msgTimestamp.textContent = valid ? findStyle(state.style).render(unix) : "—";
+    msgTimestamp.classList.toggle("is-relative", state.style === "R");
+
+    metaUnix.textContent = valid ? String(unix) : "—";
+    metaTz.textContent = state.tz;
+    metaIso.textContent = valid ? isoInZone(unix) : "—";
+
+    if (state.out === "unix") outputHint.textContent = "Seconds since the Unix epoch.";
+    else if (state.out === "escaped") outputHint.textContent = "Paste as-is to keep the markup visible instead of rendered.";
+    else outputHint.textContent = "Paste the markup into a Discord message.";
+    if (!valid) outputHint.textContent = "Choose a valid date and time.";
+
+    if (out !== lastOut){
+      lastOut = out;
+      resetCopy();
+    }
+  }
+
+  function updateClock(){
+    var p = partsInZone(Date.now(), state.tz);
+    var h = state.hour12 ? (p.h % 12 === 0 ? 12 : p.h % 12) : p.h;
+    var suffix = state.hour12 ? (p.h >= 12 ? " PM" : " AM") : "";
+    heroClock.textContent = pad(h) + ":" + pad(p.mi) + ":" + pad(p.s) + suffix;
+    heroTz.textContent = state.tz;
+    heroOffset.textContent = offsetLabel(state.tz);
+  }
+
+  function updateTzUI(){
+    tzNameEl.textContent = state.tz;
+    Array.prototype.forEach.call(tzList.children, function(row){
+      row.setAttribute("aria-selected", row.dataset.zone === state.tz ? "true" : "false");
+    });
+    tzButton.setAttribute("aria-label", "Timezone: " + state.tz + ", " + offsetLabel(state.tz) + ". Change timezone");
+  }
+
+  function setNow(){
+    var p = partsInZone(Date.now(), state.tz);
+    dateInput.value = formatDate({ y: p.y, mo: p.mo, d: p.d });
+    time.h = p.h;
+    time.m = p.mi;
+    time.s = p.s;
+    syncTimeInputs();
+    render();
+  }
+
+  function initZones(){
+    var list = [];
+    try {
+      if (typeof Intl.supportedValuesOf === "function") list = Intl.supportedValuesOf("timeZone").slice();
+    } catch(e){}
+    if (!list.length) list = FALLBACK_ZONES.slice();
+    if (list.indexOf("UTC") === -1) list.unshift("UTC");
+    list.sort(function(a, b){ return a.localeCompare(b); });
+
+    var frag = document.createDocumentFragment();
+    list.forEach(function(name){
+      var row = document.createElement("button");
+      row.type = "button";
+      row.className = "zone-row";
+      row.setAttribute("role", "option");
+      row.dataset.zone = name;
+      row.setAttribute("aria-selected", name === state.tz ? "true" : "false");
+
+      var label = document.createElement("span");
+      label.className = "zone-name";
+      label.textContent = name;
+
+      var off = document.createElement("span");
+      off.className = "zone-off";
+
+      row.appendChild(label);
+      row.appendChild(off);
+      row.addEventListener("click", function(){ selectZone(name); });
+      frag.appendChild(row);
+    });
+    tzList.appendChild(frag);
+
+    setTimeout(function(){
+      Array.prototype.forEach.call(tzList.children, function(row){
+        row.lastChild.textContent = offsetLabel(row.dataset.zone);
+      });
+    }, 60);
+  }
+
+  function selectZone(name){
+    state.tz = name;
+    save("tz", name);
+    updateTzUI();
+    updateClock();
+    closeTz();
+    render();
+  }
+
+  function filterZones(query){
+    var q = String(query || "").trim().toLowerCase().replace(/[\s_]+/g, "");
+    var any = false;
+    Array.prototype.forEach.call(tzList.children, function(row){
+      var name = row.dataset.zone.toLowerCase().replace(/[\s_]+/g, "");
+      var match = !q || name.indexOf(q) !== -1;
+      row.hidden = !match;
+      if (match) any = true;
+    });
+    zoneEmpty.hidden = any;
+  }
+
+  function openTz(){
+    tzPanel.hidden = false;
+    tzButton.setAttribute("aria-expanded", "true");
+    sheetBackdrop.hidden = false;
+    tzSearch.value = "";
+    filterZones("");
+    var selected = tzList.querySelector('[aria-selected="true"]');
+    if (selected){
+      tzList.scrollTop = Math.max(0, selected.offsetTop - tzList.clientHeight / 2 + selected.offsetHeight / 2);
+    }
+    setTimeout(function(){ tzSearch.focus(); }, 30);
+  }
+
+  function closeTz(){
+    if (tzPanel.hidden) return;
+    tzPanel.hidden = true;
+    tzButton.setAttribute("aria-expanded", "false");
+    sheetBackdrop.hidden = true;
+  }
+
+  function openHelp(){
+    helpPop.hidden = false;
+    helpBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function closeHelp(){
+    if (helpPop.hidden) return;
+    helpPop.hidden = true;
+    helpBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function visibleRows(){
+    return Array.prototype.filter.call(tzList.children, function(r){ return !r.hidden; });
+  }
+
+  function moveRow(dir, fromSearch){
+    var rows = visibleRows();
+    if (!rows.length) return;
+    if (fromSearch){
+      rows[0].focus();
+      return;
+    }
+    var idx = rows.indexOf(document.activeElement);
+    var next = idx + dir;
+    if (next < 0){ tzSearch.focus(); return; }
+    if (next >= rows.length) return;
+    rows[next].focus();
+  }
+
+  function setOrder(order){
+    if (ORDERS.indexOf(order) === -1) return;
+    var cur = parseDate();
+    state.order = order;
+    save("order", order);
+    if (cur) dateInput.value = formatDate(cur);
+    else dateInput.value = maskDate(dateInput.value.replace(/\D/g, "").slice(0, 8));
+    dateInput.placeholder = orderPlaceholder();
+    render();
+  }
+
+  function buildStyleList(){
+    STYLES.forEach(function(s){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "style-opt";
+      btn.setAttribute("role", "radio");
+      btn.dataset.style = s.key;
+      btn.setAttribute("aria-checked", "false");
+
+      var name = document.createElement("span");
+      name.className = "style-name";
+      name.textContent = s.name;
+
+      var sample = document.createElement("span");
+      sample.className = "style-sample";
+      sample.dataset.sample = s.key;
+      sample.textContent = "—";
+
+      var code = document.createElement("code");
+      code.className = "style-code";
+      code.textContent = s.key;
+
+      btn.appendChild(name);
+      btn.appendChild(sample);
+      btn.appendChild(code);
+      btn.addEventListener("click", function(){
+        state.style = s.key;
+        save("style", s.key);
+        render();
+      });
+      styleList.appendChild(btn);
+    });
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  copyButtons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var text = outputText.textContent;
+      if (btn.disabled || !text || text === "—") return;
+      var done = function(){
+        resetCopy();
+        btn.classList.add("done");
+        btn.textContent = "Copied";
+        setTimeout(function(){
+          btn.classList.remove("done");
+          btn.textContent = "Copy";
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){
+          fallbackCopy(text);
+          done();
+        });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    });
+  });
+
+  dateInput.addEventListener("input", function(){
+    var raw = dateInput.value;
+    var digits = raw.replace(/\D/g, "").slice(0, 8);
+    var masked = maskDate(digits);
+    if (masked !== raw) dateInput.value = masked;
+    render();
+  });
+
+  dateInput.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ dateInput.blur(); return; }
+    if (e.key !== "Backspace" || e.ctrlKey || e.metaKey) return;
+    var pos = dateInput.selectionStart;
+    if (pos !== dateInput.selectionEnd) return;
+    if (pos > 0 && dateInput.value.charAt(pos - 1) === "-"){
+      e.preventDefault();
+      var v = dateInput.value;
+      var next = (v.slice(0, pos - 2) + v.slice(pos)).replace(/\D/g, "").slice(0, 8);
+      dateInput.value = maskDate(next);
+      dateInput.setSelectionRange(dateInput.value.length, dateInput.value.length);
+      render();
+    }
+  });
+
+  dateInput.addEventListener("focus", function(){
+    var len = dateInput.value.length;
+    dateInput.setSelectionRange(len, len);
+  });
+
+  pickerButton.addEventListener("click", function(){
+    var p = parseDate();
+    if (p){
+      nativeDate.value = p.y + "-" + pad(p.mo) + "-" + pad(p.d);
+    } else {
+      nativeDate.value = "";
+    }
+    if (typeof nativeDate.showPicker === "function"){
+      try { nativeDate.showPicker(); }
+      catch(e){ nativeDate.focus(); }
+    } else {
+      nativeDate.focus();
+      nativeDate.click();
+    }
+  });
+
+  nativeDate.addEventListener("change", function(){
+    if (!nativeDate.value) return;
+    var q = nativeDate.value.split("-").map(Number);
+    dateInput.value = formatDate({ y: q[0], mo: q[1], d: q[2] });
+    render();
+  });
+
+  [hourInput, minuteInput, secondInput].forEach(function(inp){
+    inp.addEventListener("input", function(){ handleTyping(inp); });
+    inp.addEventListener("change", commitTime);
+    inp.addEventListener("blur", commitTime);
+    inp.addEventListener("focus", function(){ inp.select(); });
+    inp.addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ inp.blur(); return; }
+      if (e.key === "ArrowUp"){ e.preventDefault(); stepSegment(inp, 1); return; }
+      if (e.key === "ArrowDown"){ e.preventDefault(); stepSegment(inp, -1); return; }
+    });
+  });
+
+  timeBox.addEventListener("wheel", function(e){
+    if (!timeBox.contains(document.activeElement)) return;
+    var active = document.activeElement;
+    var inp = (active === hourInput || active === minuteInput || active === secondInput) ? active : hourInput;
+    e.preventDefault();
+    stepSegment(inp, e.deltaY < 0 ? 1 : -1);
+  }, { passive: false });
+
+  ampmBtn.addEventListener("click", function(){
+    time.h = (time.h + 12) % 24;
+    syncTimeInputs();
+    render();
+  });
+
+  $("nowButton").addEventListener("click", setNow);
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-hour12]"), function(btn){
+    btn.addEventListener("click", function(){
+      state.hour12 = btn.dataset.hour12 === "true";
+      save("hour12", state.hour12);
+      syncTimeInputs();
+      updateClock();
+      render();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-order]"), function(btn){
+    btn.addEventListener("click", function(){ setOrder(btn.dataset.order); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-out]"), function(btn){
+    btn.addEventListener("click", function(){
+      state.out = btn.dataset.out;
+      save("out", state.out);
+      render();
+    });
+  });
+
+  tzButton.addEventListener("click", function(){
+    if (tzPanel.hidden) openTz(); else closeTz();
+  });
+
+  helpBtn.addEventListener("click", function(){
+    if (helpPop.hidden) openHelp(); else closeHelp();
+  });
+
+  tzSearch.addEventListener("input", function(){ filterZones(tzSearch.value); });
+  tzSearch.addEventListener("keydown", function(e){
+    if (e.key === "ArrowDown"){ e.preventDefault(); moveRow(1, true); }
+    if (e.key === "Escape"){ closeTz(); tzButton.focus(); }
+  });
+
+  tzList.addEventListener("keydown", function(e){
+    if (e.key === "ArrowDown"){ e.preventDefault(); moveRow(1, false); }
+    if (e.key === "ArrowUp"){ e.preventDefault(); moveRow(-1, false); }
+    if (e.key === "Escape"){ closeTz(); tzButton.focus(); }
+  });
+
+  document.addEventListener("pointerdown", function(e){
+    if (!tzPanel.hidden && !tzPanel.contains(e.target) && !tzButton.contains(e.target)) closeTz();
+    if (!helpPop.hidden && !helpPop.contains(e.target) && !helpBtn.contains(e.target)) closeHelp();
+  });
+
+  sheetBackdrop.addEventListener("click", closeTz);
+
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    if (!helpPop.hidden){ closeHelp(); helpBtn.focus(); return; }
+    if (!tzPanel.hidden){ closeTz(); tzButton.focus(); }
+  });
+
+  dateInput.placeholder = orderPlaceholder();
+  buildStyleList();
+  initZones();
+  updateTzUI();
+  setNow();
+  updateClock();
+  render();
+
+  setInterval(function(){
+    updateClock();
+    render();
+  }, 1000);
+})();
+</script>
+</body>
+</html>
