@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mocha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dontaz/PAIRS — find the matching pair</title>
+<meta name="description" content="Dontaz Pairs is a free memory matching game: flip the cards, find the matching figures and keep an eye on your lives. Play in the browser on desktop or mobile, no install needed.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dontaz/PAIRS — find the matching pair">
+<meta property="og:description" content="Flip two cards, match the same figure and keep an eye on your lives. A free memory matching game for desktop and mobile.">
+<meta property="og:url" content="https://dontaz.com/games/pairs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dontaz/PAIRS — find the matching pair">
+<meta name="twitter:description" content="Flip two cards, match the same figure and keep an eye on your lives. A free memory matching game for desktop and mobile.">
+<meta name="theme-color" content="#1e1e2e">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+
+<style>
+
+    @font-face {
+        font-family: 'Montserrat';
+        src: url('/fonts/Montserrat-Variable.woff2') format('woff2');
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('/fonts/JetBrainsMono-Variable.woff2') format('woff2');
+        font-weight: 100 800;
+        font-display: swap;
+    }
+
+    :root {
+        color-scheme: dark;
+
+        --bg:        #1e1e2e;
+        --surface:   #181825;
+        --surface-h: #313244;
+        --border:    #313244;
+        --border-h:  #585b70;
+        --text:      #cdd6f4;
+        --muted:     #a6adc8;
+        --faint:     #7f849c;
+        --accent:    #89b4fa;
+        --red:       #f38ba8;
+        --green:     #a6e3a1;
+        --shadow:    0 12px 32px rgba(0, 0, 0, .42);
+        --radius:    10px;
+        --wm-strength: .13;
+
+        --font: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
+                "Helvetica Neue", Arial, sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    html.lock, html.lock body { overflow: hidden; }
+
+    body {
+        --pad-top: 44px;
+        --pad-x: 24px;
+
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        margin: 0;
+        padding: var(--pad-top) var(--pad-x) 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 15px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 880px;
+        margin: 0 auto;
+    }
+
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    h1 .home {
+        color: inherit;
+        text-decoration: none;
+        transition: color .15s ease;
+    }
+    h1 .home:hover,
+    h1 .home:focus-visible { color: var(--accent); outline: none; }
+
+    h1 .slash { color: var(--faint); margin: 0 .08em; }
+
+    .head-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: 9px;
+        color: var(--muted);
+        font: inherit;
+        cursor: pointer;
+        transition: color .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .icon-btn:hover,
+    .icon-btn:focus-visible {
+        color: var(--text);
+        border-color: var(--border-h);
+        background: var(--surface-h);
+        outline: none;
+    }
+    .icon-btn svg { display: block; flex: none; }
+    .icon-btn.sm { width: 32px; height: 32px; }
+    .sheet-head .icon-btn.sm svg { margin: auto; }
+
+    .tagline {
+        margin: 0 0 14px;
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .hud {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .hud-item {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        padding: 8px 12px;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        font-family: var(--mono);
+    }
+
+    .hud-k {
+        font-size: 13px;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: var(--faint);
+    }
+
+    .hud-v {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+    }
+    .hud-v.low { color: var(--red); }
+
+    main {
+        overflow: hidden;
+    }
+
+    .board {
+        --cols: 4;
+        display: grid;
+        grid-template-columns: repeat(var(--cols, 4), var(--card-w, 96px));
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+
+    .card {
+        position: relative;
+        display: block;
+        width: var(--card-w, 96px);
+        aspect-ratio: 3 / 4;
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        perspective: 700px;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .card:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: var(--radius);
+    }
+    .card.flip, .card.matched { cursor: default; }
+    .card.matched { pointer-events: none; }
+
+    .card-inner {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform .38s cubic-bezier(.2, .7, .3, 1);
+    }
+    .card.flip .card-inner { transform: rotateY(180deg); }
+
+    .face {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        transition: border-color .15s ease, background .15s ease;
+    }
+
+    .face.back {
+        background-color: var(--surface);
+        background-image: radial-gradient(circle at center,
+                          rgba(205, 214, 244, .07) 1px, transparent 1.6px);
+        background-size: 10px 10px;
+        border: 2px solid var(--border);
+        color: var(--faint);
+    }
+    .card:not(.flip):hover .face.back { border-color: var(--border-h); }
+
+    .back-mark {
+        width: 28%;
+        height: auto;
+        opacity: .55;
+    }
+
+    .face.front {
+        background: var(--surface-h);
+        border: 2px solid var(--border-h);
+        transform: rotateY(180deg);
+    }
+
+    .fig {
+        display: block;
+        width: 74%;
+        height: 74%;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .35));
+    }
+
+    .card.matched .face.front {
+        border-color: var(--green);
+        box-shadow: inset 0 0 0 2px rgba(166, 227, 161, .35);
+    }
+
+    .card.wrong .face.front {
+        border-color: var(--red);
+        box-shadow: inset 0 0 0 2px rgba(243, 139, 168, .45);
+        animation: shake .3s ease;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: rotateY(180deg) translateX(0); }
+        25% { transform: rotateY(180deg) translateX(-3px); }
+        75% { transform: rotateY(180deg) translateX(3px); }
+    }
+
+    .overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(17, 17, 27, .72);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+    }
+    .overlay[hidden] { display: none; }
+
+    .sheet {
+        width: min(440px, 100%);
+        max-height: calc(100dvh - 40px);
+        overflow: auto;
+        padding: 20px;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+    .sheet.small { width: min(380px, 100%); text-align: center; }
+
+    .sheet-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 6px;
+    }
+
+    .sheet-head h3 {
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+        border-bottom: 2px solid var(--border);
+    }
+    .field.col {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+    }
+    .field:last-of-type { border-bottom: 0; padding-bottom: 6px; }
+
+    .f-label { font-size: 14px; }
+    .f-note {
+        display: block;
+        margin-top: 2px;
+        font-size: 12px;
+        color: var(--faint);
+    }
+
+    .field-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .f-value {
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .num {
+        width: 96px;
+        padding: 8px 10px;
+        background: var(--bg);
+        color: var(--text);
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        font-family: var(--mono);
+        font-size: 14px;
+        text-align: right;
+        transition: border-color .15s ease;
+    }
+    .num:focus { outline: none; border-color: var(--accent); }
+
+    .switch {
+        appearance: none;
+        -webkit-appearance: none;
+        position: relative;
+        flex: none;
+        width: 44px;
+        height: 24px;
+        margin: 0;
+        background: var(--bg);
+        border: 2px solid var(--border);
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background .15s ease, border-color .15s ease;
+    }
+    .switch::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--faint);
+        transform: translateY(-50%);
+        transition: transform .15s ease, background .15s ease;
+    }
+    .switch:checked {
+        background: rgba(137, 180, 250, .22);
+        border-color: var(--accent);
+    }
+    .switch:checked::after {
+        transform: translate(20px, -50%);
+        background: var(--accent);
+    }
+    .switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        margin: 12px 0 6px;
+        border-radius: 999px;
+        background: linear-gradient(to right,
+                    var(--accent) var(--fill, 12.5%),
+                    var(--border) var(--fill, 12.5%));
+        cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: 2px solid var(--bg);
+        box-shadow: 0 0 0 2px var(--accent);
+    }
+    input[type="range"]::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: 2px solid var(--bg);
+        box-shadow: 0 0 0 2px var(--accent);
+    }
+    input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    input[type="range"]:disabled { opacity: .4; cursor: default; }
+
+    .presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+    }
+    .preset {
+        padding: 5px 11px;
+        background: var(--bg);
+        border: 2px solid var(--border);
+        border-radius: 999px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        cursor: pointer;
+        transition: color .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .preset:hover, .preset:focus-visible {
+        color: var(--text);
+        border-color: var(--border-h);
+        outline: none;
+    }
+    .preset.on {
+        color: var(--text);
+        background: var(--surface-h);
+        border-color: var(--border-h);
+    }
+
+    .sheet-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 16px;
+    }
+    .sheet.small .sheet-actions { justify-content: center; }
+
+    .btn {
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: 2px solid var(--border);
+        font-family: var(--font);
+        font-size: 13.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background .15s ease, border-color .15s ease, color .15s ease, filter .15s ease;
+    }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn.ghost { background: none; color: var(--muted); }
+    .btn.ghost:hover { color: var(--text); border-color: var(--border-h); background: var(--surface-h); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #11111b; }
+    .btn.primary:hover { filter: brightness(1.08); }
+
+    .res-ico {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        margin: 6px auto 14px;
+        border-radius: 50%;
+        background: rgba(166, 227, 161, .14);
+        border: 2px solid var(--green);
+        color: var(--green);
+        font-family: var(--mono);
+        font-size: 22px;
+        font-weight: 600;
+    }
+    .res-ico svg { display: block; }
+    .res-ico.lose {
+        background: rgba(243, 139, 168, .14);
+        border-color: var(--red);
+        color: var(--red);
+    }
+
+    .sheet h3.res-title {
+        margin: 0 0 8px;
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--text);
+    }
+
+    .res-text {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--muted);
+    }
+
+    footer {
+        margin-top: 40px;
+        padding-top: 18px;
+        border-top: 2px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--faint);
+    }
+
+    .foot-row {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .lic {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 14px;
+        line-height: 1.7;
+    }
+    .lic-title { color: var(--muted); }
+
+    footer a {
+        color: var(--muted);
+        text-decoration: none;
+        border-bottom: 2px solid transparent;
+        transition: color .15s ease, border-color .15s ease;
+    }
+    footer a:hover, footer a:focus-visible {
+        color: var(--text);
+        border-bottom-color: var(--border-h);
+        outline: none;
+    }
+
+    .lic-note { color: var(--faint); }
+
+    @media (max-width: 719px) {
+        body { --pad-top: 18px; --pad-x: 14px; font-size: 14px; }
+
+        h1 { font-size: 17px; letter-spacing: .1em; }
+        .icon-btn { width: 40px; height: 40px; }
+        .tagline { font-size: 12px; margin-bottom: 12px; }
+
+        .hud {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .hud-item {
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 7px 4px 8px;
+            text-align: center;
+            border-radius: 8px;
+        }
+        .hud-k { font-size: 11px; letter-spacing: .06em; }
+        .hud-v { font-size: 16px; }
+
+        .board { gap: 6px; }
+        .face.back { background-size: 8px 8px; }
+
+        .overlay { align-items: flex-end; padding: 0; }
+        .sheet,
+        .sheet.small {
+            width: 100%;
+            max-height: 88dvh;
+            border-radius: 16px 16px 0 0;
+            border-bottom: 0;
+            padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+            animation: sheet-up .24s ease;
+        }
+        .sheet.small { text-align: left; }
+        .sheet.small .sheet-actions { justify-content: stretch; }
+        .sheet.small .sheet-actions .btn { flex: 1 1 0; }
+        .sheet.small .res-ico { margin: 4px 0 12px; }
+        .sheet.small h3.res-title { text-align: left; }
+
+        .sheet-actions { margin-top: 14px; }
+        .sheet-actions .btn { padding: 12px 16px; }
+        .num { font-size: 16px; }
+        .preset { padding: 7px 12px; font-size: 12px; }
+
+        footer { margin-top: 28px; }
+    }
+
+    @keyframes sheet-up {
+        from { transform: translateY(28px); opacity: 0; }
+        to   { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; animation: none !important; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+    <header>
+        <h1><a class="home" href="/index.html">DONTAZ</a><span class="slash">/</span>PAIRS</h1>
+        <div class="head-right">
+            <button class="icon-btn" id="btnRestart" type="button" title="Restart game" aria-label="Restart game">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                    <path d="M20 12a8 8 0 1 1-2.35-5.65"/>
+                    <path d="M20 4.5v5h-5"/>
+                </svg>
+            </button>
+            <button class="icon-btn" id="btnSettings" type="button" title="Difficulty settings" aria-label="Difficulty settings">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"
+                     stroke="none" aria-hidden="true" focusable="false">
+                    <path fill-rule="evenodd" d="M18.84 9.17L19.21 10.34L22.48 10.43L22.48 13.57L19.21 13.66L18.84 14.83L18.84 14.83L18.28 15.92L20.52 18.31L18.31 20.52L15.92 18.28L14.83 18.84L14.83 18.84L13.66 19.21L13.57 22.48L10.43 22.48L10.34 19.21L9.17 18.84L9.17 18.84L8.08 18.28L5.69 20.52L3.48 18.31L5.72 15.92L5.16 14.83L5.16 14.83L4.79 13.66L1.52 13.57L1.52 10.43L4.79 10.34L5.16 9.17L5.16 9.17L5.72 8.08L3.48 5.69L5.69 3.48L8.08 5.72L9.17 5.16L9.17 5.16L10.34 4.79L10.43 1.52L13.57 1.52L13.66 4.79L14.83 5.16L14.83 5.16L15.92 5.72L18.31 3.48L20.52 5.69L18.28 8.08L18.84 9.17ZM12 8.4A3.6 3.6 0 1 0 12 15.6A3.6 3.6 0 1 0 12 8.4Z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <p class="tagline">Flip two cards, match the same figure, and try not to run out of lives.</p>
+
+    <div class="hud" role="status" aria-live="polite">
+        <div class="hud-item"><span class="hud-k">Lives</span><span class="hud-v" id="hudLives">5</span></div>
+        <div class="hud-item"><span class="hud-k">Pairs</span><span class="hud-v" id="hudPairs">0/8</span></div>
+        <div class="hud-item"><span class="hud-k">Moves</span><span class="hud-v" id="hudMoves">0</span></div>
+        <div class="hud-item"><span class="hud-k">Time</span><span class="hud-v" id="hudTime">0:00</span></div>
+    </div>
+
+    <main>
+        <div class="board" id="board" aria-label="Game board"></div>
+    </main>
+
+    <footer>
+        <div class="foot-row">
+            <span>Dontaz/Pairs &middot; ≽^•⩊•^≼ &middot; <a href="/index.html">dontaz.com</a></span>
+        </div>
+        <div class="lic">
+            <span class="lic-title">Licences &amp; open-source tools:</span>
+            <a href="https://github.com/JulietaUla/Montserrat" target="_blank" rel="noopener">Montserrat font &mdash; SIL OFL 1.1</a>
+            <a href="https://github.com/JetBrains/JetBrainsMono" target="_blank" rel="noopener">JetBrains Mono font &mdash; SIL OFL 1.1</a>
+            <a href="https://github.com/catppuccin/catppuccin" target="_blank" rel="noopener">Catppuccin palette &mdash; MIT</a>
+            <span class="lic-note">Game code and figures are original &mdash; no third-party libraries.</span>
+        </div>
+    </footer>
+
+</div>
+
+<div class="overlay" id="settingsOverlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+        <div class="sheet-head">
+            <h3 id="setTitle">Difficulty</h3>
+            <button class="icon-btn sm" id="setClose" type="button" aria-label="Close settings">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                     stroke-width="3.2" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M7 7l10 10M17 7L7 17"/>
+                </svg>
+            </button>
+        </div>
+
+        <label class="field" for="setLives">
+            <span>
+                <span class="f-label">Lives</span>
+                <span class="f-note">0 &ndash; 999 &middot; 0 means unlimited</span>
+            </span>
+            <input class="num" id="setLives" type="number" min="0" max="999" step="1" inputmode="numeric" value="5">
+        </label>
+
+        <label class="field" for="setRestore">
+            <span>
+                <span class="f-label">Restore a life on match</span>
+                <span class="f-note">+1 life for every correct pair</span>
+            </span>
+            <input class="switch" id="setRestore" type="checkbox" checked>
+        </label>
+
+        <div class="field col">
+            <div class="field-head">
+                <span>
+                    <span class="f-label">Cards</span>
+                    <span class="f-note">4 &ndash; 100, always an even number (2 &ndash; 50 pairs)</span>
+                </span>
+                <span class="f-value" id="setCardsOut">16</span>
+            </div>
+            <input id="setCards" type="range" min="4" max="100" step="2" value="16" aria-label="Number of cards">
+            <div class="presets" id="presets">
+                <button class="preset" type="button" data-cards="4">4</button>
+                <button class="preset" type="button" data-cards="8">8</button>
+                <button class="preset" type="button" data-cards="16">16</button>
+                <button class="preset" type="button" data-cards="32">32</button>
+                <button class="preset" type="button" data-cards="64">64</button>
+                <button class="preset" type="button" data-cards="100">100</button>
+            </div>
+        </div>
+
+        <div class="field col">
+            <div class="field-head">
+                <span>
+                    <span class="f-label">Card size</span>
+                    <span class="f-note">50 &ndash; 150 % of the board width</span>
+                </span>
+                <span class="f-value" id="setScaleOut">100%</span>
+            </div>
+            <input id="setScale" type="range" min="50" max="150" step="5" value="100" aria-label="Card size">
+        </div>
+
+        <label class="field" for="setFit">
+            <span>
+                <span class="f-label">Fit to screen</span>
+                <span class="f-note">Shrink all cards so the board fits the window</span>
+            </span>
+            <input class="switch" id="setFit" type="checkbox">
+        </label>
+
+        <div class="sheet-actions">
+            <button class="btn ghost" id="setCancel" type="button">Cancel</button>
+            <button class="btn primary" id="setApply" type="button">Apply &amp; new game</button>
+        </div>
+    </div>
+</div>
+
+<div class="overlay" id="resultOverlay" hidden>
+    <div class="sheet small" role="dialog" aria-modal="true" aria-labelledby="resTitle" aria-live="polite">
+        <div class="res-ico" id="resIco" aria-hidden="true"></div>
+        <h3 class="res-title" id="resTitle">All pairs found!</h3>
+        <p class="res-text" id="resText"></p>
+        <div class="sheet-actions">
+            <button class="btn ghost" id="resClose" type="button">Close</button>
+            <button class="btn primary" id="resAgain" type="button">Play again</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    const RAD = Math.PI / 180;
+    const fmt = n => String(Math.round(n * 100) / 100);
+    const ptAt = (r, a) => [50 + r * Math.cos(a * RAD), 50 + r * Math.sin(a * RAD)];
+    const polyPath = pts => 'M' + pts.map(p => fmt(p[0]) + ' ' + fmt(p[1])).join('L') + 'Z';
+
+    function polyPts(sides, r, rot) {
+        r = r === undefined ? 42 : r;
+        rot = rot === undefined ? -90 : rot;
+        const out = [];
+        for (let i = 0; i < sides; i++) out.push(ptAt(r, rot + i * 360 / sides));
+        return out;
+    }
+
+    function starPts(points, inner, r, rot) {
+        r = r === undefined ? 42 : r;
+        rot = rot === undefined ? -90 : rot;
+        const out = [];
+        for (let i = 0; i < points * 2; i++) {
+            out.push(ptAt(i % 2 ? r * inner : r, rot + i * 180 / points));
+        }
+        return out;
+    }
+
+    function rosettePath(petals, pinch, r, rot) {
+        r = r === undefined ? 42 : r;
+        rot = rot === undefined ? -90 : rot;
+        const outer = polyPts(petals, r, rot);
+        let d = 'M' + fmt(outer[0][0]) + ' ' + fmt(outer[0][1]);
+        for (let i = 0; i < petals; i++) {
+            const b = outer[(i + 1) % petals];
+            const c = ptAt(r * pinch, rot + (i + 0.5) * 360 / petals);
+            d += 'Q' + fmt(c[0]) + ' ' + fmt(c[1]) + ' ' + fmt(b[0]) + ' ' + fmt(b[1]);
+        }
+        return d + 'Z';
+    }
+
+    function blobPath(lobes, amp, phase, r) {
+        phase = phase || 0;
+        r = r === undefined ? 37 : r;
+        const pts = [];
+        for (let i = 0; i < 120; i++) {
+            const a = i * 3;
+            const rr = r * (1 + amp * Math.sin((lobes * a + phase) * RAD));
+            pts.push(ptAt(rr, a));
+        }
+        return polyPath(pts);
+    }
+
+    function squirclePts(pow, r) {
+        r = r === undefined ? 42 : r;
+        const pts = [];
+        for (let i = 0; i < 160; i++) {
+            const a = i * 360 / 160 * RAD;
+            const c = Math.cos(a), s = Math.sin(a);
+            pts.push([
+                50 + r * Math.sign(c) * Math.pow(Math.abs(c), 2 / pow),
+                50 + r * Math.sign(s) * Math.pow(Math.abs(s), 2 / pow)
+            ]);
+        }
+        return pts;
+    }
+
+    function ringPath(outer, inner) {
+        return polyPath(outer) + polyPath(inner.slice().reverse());
+    }
+
+    function plusPath(t, r) {
+        r = r === undefined ? 42 : r;
+        const a = r * t;
+        const q = (x, y) => [50 + x, 50 + y];
+        return polyPath([
+            q(-a, -r), q(a, -r), q(a, -a), q(r, -a), q(r, a), q(a, a),
+            q(a, r), q(-a, r), q(-a, a), q(-r, a), q(-r, -a), q(-a, -a)
+        ]);
+    }
+
+    const SHAPE_PATHS = (function () {
+        const list = [];
+
+        for (let sides = 3; sides <= 12; sides++) list.push(polyPath(polyPts(sides)));
+
+        for (let p = 4; p <= 11; p++) list.push(polyPath(starPts(p, 0.45)));
+
+        [5, 6, 7, 8].forEach(function (p) { list.push(polyPath(starPts(p, 0.68))); });
+
+        for (let petals = 4; petals <= 9; petals++) list.push(rosettePath(petals, 0.55));
+
+        for (let lobes = 3; lobes <= 8; lobes++) list.push(blobPath(lobes, 0.18));
+
+        [5, 7].forEach(function (lobes) { list.push(blobPath(lobes, 0.32)); });
+
+        [3, 4, 5, 6].forEach(function (pow) { list.push(polyPath(squirclePts(pow))); });
+
+        list.push(ringPath(squirclePts(2), squirclePts(2, 20)));
+        list.push(ringPath(polyPts(3), polyPts(3, 18)));
+        list.push(ringPath(polyPts(4), polyPts(4, 19)));
+        list.push(ringPath(polyPts(6), polyPts(6, 20)));
+
+        list.push(plusPath(0.32));
+        list.push(plusPath(0.48));
+
+        list.push(polyPath([[50, 8], [92, 50], [50, 92], [50, 66], [24, 66], [24, 34], [50, 34]]));
+        list.push(polyPath([[12, 18], [50, 56], [88, 18], [88, 44], [50, 82], [12, 44]]));
+
+        list.push(polyPath([[50, 8], [86, 42], [50, 92], [14, 42]]));
+        list.push(polyPath([[20, 80], [80, 80], [68, 20], [32, 20]]));
+
+        return list;
+    })();
+
+    function hslToHex(h, s, l) {
+        s /= 100; l /= 100;
+        const k = n => (n + h / 30) % 12;
+        const a = s * Math.min(l, 1 - l);
+        const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+        const to = x => Math.round(x * 255).toString(16).padStart(2, '0');
+        return '#' + to(f(0)) + to(f(8)) + to(f(4));
+    }
+
+    const FIGURE_COLORS = (function () {
+        const accents = ['#f5e0dc', '#f2cdcd', '#f5c2e7', '#cba6f7', '#f38ba8', '#eba0ac', '#fab387',
+                         '#f9e2af', '#a6e3a1', '#94e2d5', '#89dceb', '#74c7ec', '#89b4fa', '#b4befe'];
+        const out = accents.slice();
+        let k = 0;
+
+        while (out.length < 50) {
+            const h = (k * 137.508 + 24) % 360;
+            const s = 58 + (k % 4) * 5;
+            const l = 73 + (k % 3) * 2.5;
+            out.push(hslToHex(h, s, l));
+            k++;
+        }
+        return out;
+    })();
+
+    function figureMarkup(i) {
+        return '<svg class="fig" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+            '<path d="' + SHAPE_PATHS[i] + '" fill="' + FIGURE_COLORS[i] + '" fill-rule="evenodd"/></svg>';
+    }
+
+    const $ = function (id) { return document.getElementById(id); };
+
+    const board = $('board');
+    const hudLives = $('hudLives');
+    const hudPairs = $('hudPairs');
+    const hudMoves = $('hudMoves');
+    const hudTime = $('hudTime');
+
+    const settingsOverlay = $('settingsOverlay');
+    const resultOverlay = $('resultOverlay');
+    const resIco = $('resIco');
+    const resTitle = $('resTitle');
+    const resText = $('resText');
+
+    const setLives = $('setLives');
+    const setRestore = $('setRestore');
+    const setCards = $('setCards');
+    const setCardsOut = $('setCardsOut');
+    const setScale = $('setScale');
+    const setScaleOut = $('setScaleOut');
+    const setFit = $('setFit');
+    const presetBtns = Array.from(document.querySelectorAll('.preset'));
+
+    const DEFAULT_CFG = { lives: 5, restore: true, cards: 16, scale: 100, fit: false };
+
+    function normalizeCfg(c) {
+        c = c || {};
+
+        let lives = Math.round(Number(c.lives));
+        if (!isFinite(lives)) lives = DEFAULT_CFG.lives;
+        lives = Math.max(0, Math.min(999, lives));
+
+        let cards = Math.round(Number(c.cards));
+        if (!isFinite(cards)) cards = DEFAULT_CFG.cards;
+        cards = Math.max(4, Math.min(100, cards));
+        if (cards % 2 !== 0) cards += (cards < 100 ? 1 : -1);
+
+        let scale = Math.round(Number(c.scale) / 5) * 5;
+        if (!isFinite(scale)) scale = DEFAULT_CFG.scale;
+        scale = Math.max(50, Math.min(150, scale));
+
+        return {
+            lives: lives,
+            restore: typeof c.restore === 'boolean' ? c.restore : DEFAULT_CFG.restore,
+            cards: cards,
+            scale: scale,
+            fit: typeof c.fit === 'boolean' ? c.fit : DEFAULT_CFG.fit
+        };
+    }
+
+    function loadCfg() {
+        try {
+            const raw = localStorage.getItem('dontaz-pairs-cfg');
+            if (raw) return normalizeCfg(JSON.parse(raw));
+        } catch (e) {}
+        return normalizeCfg(DEFAULT_CFG);
+    }
+
+    function saveCfg(c) {
+        try { localStorage.setItem('dontaz-pairs-cfg', JSON.stringify(c)); } catch (e) {}
+    }
+
+    let cfg = loadCfg();
+
+    const S = {
+        deck: [], pairs: 0, lives: 0, matched: 0, moves: 0,
+        flipped: [], lock: false, over: false, started: 0, timer: null, gen: 0
+    };
+
+    function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+        }
+        return arr;
+    }
+
+    function buildDeck(pairs) {
+        const ids = [];
+        for (let i = 0; i < SHAPE_PATHS.length; i++) ids.push(i);
+        shuffle(ids);
+        const chosen = ids.slice(0, pairs);
+        const deck = [];
+        chosen.forEach(function (f) { deck.push(f, f); });
+        return shuffle(deck);
+    }
+
+    function isMobileView() {
+        try {
+            if (typeof window.matchMedia === 'function') {
+                return window.matchMedia('(max-width: 719px)').matches;
+            }
+        } catch (e) {}
+        return window.innerWidth <= 719;
+    }
+
+    function pickCols(n) {
+        const mobile = isMobileView();
+        if (mobile) {
+            if (n <= 6) return 2;
+            if (n <= 12) return 3;
+            if (n <= 20) return 4;
+            if (n <= 42) return 5;
+            return 6;
+        }
+        let best = 2;
+        let bestScore = Infinity;
+        const maxCols = Math.min(12, n);
+        for (let c = 2; c <= maxCols; c++) {
+            const r = Math.ceil(n / c);
+            const waste = c * r - n;
+            const score = waste * 1.4 + Math.abs(c / r - 1.65) * 3;
+            if (score < bestScore) { bestScore = score; best = c; }
+        }
+        return best;
+    }
+
+    function gapPx() {
+        return isMobileView() ? 6 : 10;
+    }
+
+    function computeBoard() {
+        const n = S.deck.length || cfg.cards;
+        const g = gapPx();
+        const host = board.parentElement;
+        const availW = Math.max(120, (host && host.clientWidth) || window.innerWidth - 32);
+
+        let cols = pickCols(n);
+        let w = (availW - g * (cols - 1)) / cols;
+
+        if (cfg.fit) {
+            const rows = Math.ceil(n / cols);
+            const top = board.getBoundingClientRect().top + (window.pageYOffset || 0);
+            const availH = Math.max(120, window.innerHeight - top - 16);
+            const byH = ((availH - g * (rows - 1)) / rows) * 0.75;
+            w = Math.min(w, byH);
+            w = Math.max(26, w);
+        } else {
+            w = w * cfg.scale / 100;
+            const fitCols = Math.floor((availW + g) / (w + g));
+            cols = Math.max(1, Math.min(cols, fitCols));
+        }
+
+        board.style.setProperty('--cols', String(cols));
+        board.style.setProperty('--card-w', Math.max(26, Math.floor(w * 100) / 100) + 'px');
+    }
+
+    const ICO_OK = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const ICO_NO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+    function fmtTime(ms) {
+        const t = Math.max(0, Math.floor(ms / 1000));
+        return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+    }
+
+    function updateHUD() {
+        hudLives.textContent = cfg.lives === 0 ? '\u221E' : String(S.lives);
+        hudLives.classList.toggle('low', cfg.lives > 0 && S.lives <= 2);
+        hudPairs.textContent = S.matched + '/' + S.pairs;
+        hudMoves.textContent = String(S.moves);
+    }
+
+    function stopTimer() {
+        if (S.timer) { clearInterval(S.timer); S.timer = null; }
+    }
+
+    function openOverlay(el) {
+        el.hidden = false;
+        document.documentElement.classList.add('lock');
+    }
+
+    function closeOverlay(el) {
+        el.hidden = true;
+        if (settingsOverlay.hidden && resultOverlay.hidden) {
+            document.documentElement.classList.remove('lock');
+        }
+    }
+
+    function startGame() {
+        stopTimer();
+
+        S.pairs = cfg.cards / 2;
+        S.deck = buildDeck(S.pairs);
+        S.lives = cfg.lives;
+        S.matched = 0;
+        S.moves = 0;
+        S.flipped = [];
+        S.lock = false;
+        S.over = false;
+        S.started = Date.now();
+        S.gen++;
+
+        board.innerHTML = S.deck.map(function (fig, i) {
+            return '<button class="card" type="button" data-i="' + i + '" data-fig="' + fig +
+                '" aria-label="Card ' + (i + 1) + '">' +
+                '<span class="card-inner">' +
+                    '<span class="face back"><svg class="back-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+                        '<path d="M50 4L60 40L96 50L60 60L50 96L40 60L4 50L40 40Z" fill="currentColor"/>' +
+                    '</svg></span>' +
+                    '<span class="face front">' + figureMarkup(fig) + '</span>' +
+                '</span>' +
+            '</button>';
+        }).join('');
+
+        computeBoard();
+        updateHUD();
+        hudTime.textContent = '0:00';
+
+        closeOverlay(resultOverlay);
+
+        S.timer = setInterval(function () {
+            if (!S.over) hudTime.textContent = fmtTime(Date.now() - S.started);
+        }, 500);
+    }
+
+    function endGame(win) {
+        S.over = true;
+        stopTimer();
+
+        const elapsed = fmtTime(Date.now() - S.started);
+        hudTime.textContent = elapsed;
+
+        resIco.innerHTML = win ? ICO_OK : ICO_NO;
+        resIco.classList.toggle('lose', !win);
+        resTitle.textContent = win ? 'All pairs found!' : 'Out of lives';
+        resText.textContent = win
+            ? 'Pairs: ' + S.pairs + ' \u00B7 Moves: ' + S.moves + ' \u00B7 Time: ' + elapsed
+            : 'You matched ' + S.matched + ' of ' + S.pairs + ' pairs. Try again!';
+
+        openOverlay(resultOverlay);
+    }
+
+    board.addEventListener('click', function (e) {
+        const card = e.target.closest('.card');
+        if (!card || S.lock || S.over) return;
+        if (card.classList.contains('flip') || card.classList.contains('matched')) return;
+
+        card.classList.add('flip');
+        S.flipped.push(card);
+        if (S.flipped.length < 2) return;
+
+        S.moves++;
+        const a = S.flipped[0];
+        const b = S.flipped[1];
+        S.flipped = [];
+
+        if (a.dataset.fig === b.dataset.fig) {
+            a.classList.add('matched');
+            b.classList.add('matched');
+            a.disabled = true;
+            b.disabled = true;
+            S.matched++;
+
+            if (cfg.restore && cfg.lives > 0) {
+                S.lives = Math.min(cfg.lives, S.lives + 1);
+            }
+
+            updateHUD();
+            if (S.matched === S.pairs) endGame(true);
+            return;
+        }
+
+        S.lock = true;
+        a.classList.add('wrong');
+        b.classList.add('wrong');
+
+        if (cfg.lives > 0) S.lives = Math.max(0, S.lives - 1);
+        updateHUD();
+
+        const dead = cfg.lives > 0 && S.lives <= 0;
+        const gen = S.gen;
+
+        setTimeout(function () {
+            if (gen !== S.gen) return;
+            a.classList.remove('flip', 'wrong');
+            b.classList.remove('flip', 'wrong');
+            S.lock = false;
+            if (dead) endGame(false);
+        }, 900);
+    });
+
+    function paintCardsFill() {
+        const min = Number(setCards.min), max = Number(setCards.max);
+        const v = Number(setCards.value);
+        const pct = ((v - min) / (max - min)) * 100;
+        setCards.style.setProperty('--fill', pct + '%');
+        setCardsOut.textContent = String(v);
+        presetBtns.forEach(function (btn) {
+            btn.classList.toggle('on', Number(btn.dataset.cards) === v);
+        });
+    }
+
+    function paintScaleFill() {
+        const min = Number(setScale.min), max = Number(setScale.max);
+        const v = Number(setScale.value);
+        setScale.style.setProperty('--fill', ((v - min) / (max - min)) * 100 + '%');
+        setScaleOut.textContent = v + '%';
+        setScale.disabled = setFit.checked;
+    }
+
+    function openSettings() {
+        setLives.value = String(cfg.lives);
+        setRestore.checked = cfg.restore;
+        setCards.value = String(cfg.cards);
+        setScale.value = String(cfg.scale);
+        setFit.checked = cfg.fit;
+        paintCardsFill();
+        paintScaleFill();
+        openOverlay(settingsOverlay);
+        setLives.focus();
+        if (setLives.select) setLives.select();
+    }
+
+    function applySettings() {
+        let lives = parseInt(setLives.value, 10);
+        if (!isFinite(lives)) lives = cfg.lives;
+        lives = Math.max(0, Math.min(999, lives));
+
+        let cards = parseInt(setCards.value, 10);
+        if (!isFinite(cards)) cards = cfg.cards;
+        cards = Math.max(4, Math.min(100, cards));
+        if (cards % 2 !== 0) cards = Math.min(100, cards + 1);
+
+        cfg = normalizeCfg({
+            lives: lives,
+            restore: setRestore.checked,
+            cards: cards,
+            scale: parseInt(setScale.value, 10),
+            fit: setFit.checked
+        });
+        saveCfg(cfg);
+        closeOverlay(settingsOverlay);
+        startGame();
+    }
+
+    setCards.addEventListener('input', paintCardsFill);
+    setScale.addEventListener('input', paintScaleFill);
+    setFit.addEventListener('change', paintScaleFill);
+    presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            setCards.value = btn.dataset.cards;
+            paintCardsFill();
+        });
+    });
+    setLives.addEventListener('change', function () {
+        let v = parseInt(setLives.value, 10);
+        if (!isFinite(v)) v = 0;
+        setLives.value = String(Math.max(0, Math.min(999, v)));
+    });
+
+    $('setApply').addEventListener('click', applySettings);
+    $('setCancel').addEventListener('click', function () { closeOverlay(settingsOverlay); });
+    $('setClose').addEventListener('click', function () { closeOverlay(settingsOverlay); });
+
+    $('btnSettings').addEventListener('click', openSettings);
+    $('btnRestart').addEventListener('click', function () { startGame(); });
+
+    $('resAgain').addEventListener('click', function () {
+        closeOverlay(resultOverlay);
+        startGame();
+    });
+    $('resClose').addEventListener('click', function () { closeOverlay(resultOverlay); });
+
+    [settingsOverlay, resultOverlay].forEach(function (ov) {
+        ov.addEventListener('click', function (e) {
+            if (e.target === ov) closeOverlay(ov);
+        });
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (!settingsOverlay.hidden) closeOverlay(settingsOverlay);
+        else if (!resultOverlay.hidden) closeOverlay(resultOverlay);
+    });
+
+    window.addEventListener('resize', computeBoard);
+    if (typeof window.matchMedia === 'function') {
+        const mq = window.matchMedia('(max-width: 719px)');
+        if (mq && mq.addEventListener) mq.addEventListener('change', computeBoard);
+    }
+
+    startGame();
+})();
+</script>
+</body>
+</html>
