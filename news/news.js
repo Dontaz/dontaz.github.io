@@ -1,30 +1,30 @@
 const NEWS = [
     {
-        date: "2027-03-01",
+        date: "2027-04",
         title: "Обновление русификатора для игры «The Midnight Walk» (Версия 3.1)",
         description: "Глобальная переработка текста и исправление пунктуации в тексте.",
         categories: ["Планы", "Моды"]
     },
     {
-        date: "2027-02-25",
+        date: "2027",
         title: "Новая страница на сайте: Tier List (Movies)",
         description: 'Сделать Tier List — список просмотренных мною фильмов, мультфильмов, сериалов с моими оценками <a href="https://dontaz.com/top/movies" target="_blank" rel="noopener">dontaz.com/top/movies</a> (<a href="https://dontaz.com/top" target="_blank" rel="noopener">dontaz.com/top</a>)',
         categories: ["Планы", "Сайты"]
     },
     {
-        date: "2027-02-20",
+        date: "2027",
         title: "Обновление русификатора для игры «Wanderstop» (Версия 1.1)",
         description: "Сделать фильную редактуру всего текста, перейти из категории «машинный перевод» в «ручной перевод».",
         categories: ["Планы", "Моды"]
     },
     {
-        date: "2027-01-26",
+        date: "2027-01",
         title: "Обновление русификатора для игры «Wanderstop» (Версия 1.09)",
         description: "Отредактировать все строки диалогов персонажа Nana и с Nana; Отредактировать все строки диалогов персонажа Zenith и с Zenith.",
         categories: ["Планы", "Моды"]
     },
     {
-        date: "2026-12-26",
+        date: "2026-12",
         title: "Обновление русификатора для игры «Wanderstop» (Версия 1.08)",
         description: "Отредактировать все строки диалогов персонажа Ren и с Ren; Отредактировать все строки диалогов персонажа Rando и с Rando.",
         categories: ["Планы", "Моды"]
