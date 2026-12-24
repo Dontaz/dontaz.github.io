@@ -278,7 +278,6 @@ window.TOP_LIST = {
     E: {
       label: "Painful but finished",
       items: [
-        { title: "Fantasy Blacksmith", year: 2019, author: "Heaven Brotherhood", steam: 959520, note: "" },
         { title: "God of War Ragnarök / God of War Ragnarok", year: 2024, author: "Santa Monica Studio, Jetpack Interactive", steam: 2322010, note: "" },
         { title: "The Gunk", year: 2022, author: "Image & Form Games", steam: 1087760, note: "" },
         { title: "Hogwarts Legacy", year: 2023, author: "Avalanche Software", steam: 990080, note: "" },
